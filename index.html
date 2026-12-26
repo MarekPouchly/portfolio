@@ -27,7 +27,8 @@ nav{position:fixed;z-index:9;inset:max(14px,env(safe-area-inset-top)) 16px auto;
 #cap3>:not(i){height:40px;padding:0 17px;display:flex;align-items:center;border-radius:99px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:#ffffffc7;transition:color .25s}#cap3>:not(i):hover{color:#fff}#cap3>.on,#cap3>.on:hover{color:#0b0c11}
 @media(max-width:400px){#cap3>:not(i){padding:0 11px;font-size:14px}}
 body.ms :focus-visible{outline:0}
-#msg{position:fixed;z-index:9;top:70px;right:16px;padding:12px 18px;border-radius:20px;max-width:260px}
+#msg{position:fixed;z-index:9;top:calc(max(14px,env(safe-area-inset-top)) + 58px);right:16px;width:min(320px,calc(100vw - 32px));padding:18px;border-radius:26px;background:#1a1c23;box-shadow:inset 0 0 0 1px #ffffff26,0 24px 60px #000000b0;animation:ms .28s cubic-bezier(.2,.9,.3,1.1);transform-origin:80% 0}@keyframes ms{from{opacity:0;transform:scale(.94) translateY(-8px)}}
+#msg p{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:0 2px 14px}#msg a{display:flex;align-items:center;gap:13px;padding:13px 16px;border-radius:18px;background:var(--lime);color:#0b0c11;font-weight:600;line-height:1.25}#msg small{display:block;font-size:14px;font-weight:500;opacity:.75}
 .home{position:fixed;inset:0;overflow-y:auto;padding:calc(74px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px;align-content:start}
 .home h1{font-size:clamp(34px,9.6vw,60px);padding-inline:4px;margin-bottom:4px}
 .p{position:relative;display:block;height:max(210px,(100svh - 178px)/2);border-radius:26px;overflow:hidden}
@@ -39,8 +40,8 @@ body.ms :focus-visible{outline:0}
 #stroje .t{padding-right:24px}.zd{position:absolute;top:16px;right:18px;font-size:12px;color:#ffffffb8}#stroje .t p{text-wrap:balance}
 .op{position:absolute;right:16px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--lime);color:#0b0d14;display:grid;place-items:center;font-size:21px;font-weight:700}
 </style>
-<nav aria-label="Hlavná"><a id="logo" href="#">Marek</a><div class="gl" id="cap3"><i aria-hidden="true"></i><a href="#" id="n1">Portfólio</a><a href="#stroje" id="n2">Vybavenie</a><button id="kon" aria-expanded="false" hidden>Kontakt</button></div></nav>
-<div id="msg" class="gl" hidden></div>
+<nav aria-label="Hlavná"><a id="logo" href="#">Marek</a><div class="gl" id="cap3"><i aria-hidden="true"></i><a href="#" id="n1">Portfólio</a><a href="#stroje" id="n2">Vybavenie</a><button id="kon" aria-expanded="false">Kontakt</button></div></nav>
+<div id="msg" hidden><p>Potrebuješ diel na mieru?</p><a href="https://www.instagram.com/marekpouchly" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg><span>Napíš mi na Instagram<small>@marekpouchly</small></span></a></div>
 <main class="home" id="home">
 <h1>Vybrané práce</h1>
 <a class="p" href="#deflektor" data-k="deflektor"><div class="ph"><img src="img/karta-deflektor-v.webp" style="object-position:50% 14%" alt="Priehľadný deflektor na dvoch čiernych úchytoch"></div><div class="t"><h2>Deflektor MX-5</h2><p>Vyšší, z polykarbonátu, na vlastných úchytoch</p></div><span class="op" aria-hidden="true">→</span></a>
