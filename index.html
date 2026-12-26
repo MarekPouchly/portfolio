@@ -6,7 +6,7 @@
 <meta property="og:title" content="Marek | Diely na mieru, 3D modelovanie a tlač"><meta property="og:description" content="Vybrané práce: deflektor, rámik na rádio, rukoväť na pílku a ďalšie."><meta property="og:type" content="website"><meta property="og:url" content="https://marekpouchly.github.io/portfolio/"><meta property="og:image" content="https://marekpouchly.github.io/portfolio/img/pilka.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c6ff2e'/%3E%3Cpath d='M8 23V9l8 9 8-9v14' fill='none' stroke='%230b0c11' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0b0c11;--lime:#c6ff2e}
 *{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
@@ -22,7 +22,7 @@ h1,h2,p,figure{margin:0}h1,h2{font-weight:600;letter-spacing:-.045em;line-height
 
 <style>
 nav{position:fixed;z-index:9;inset:max(14px,env(safe-area-inset-top)) 16px auto;display:flex;justify-content:space-between;align-items:center;pointer-events:none;view-transition-name:lista}nav>*{pointer-events:auto}
-#logo{height:44px;display:inline-flex;align-items:center;padding:0 4px;font-size:21px;font-weight:700;letter-spacing:-.04em}#logo.b{width:44px;padding:0;justify-content:center;font-size:20px;letter-spacing:0}
+#logo{height:44px;display:inline-flex;align-items:center;padding:0 4px;font-size:21px;font-weight:700;letter-spacing:-.04em}#logo span{font-weight:500;color:#ffffffb8}#logo b{font-weight:800;letter-spacing:-.025em;margin-left:1px}#logo.b{width:44px;padding:0;justify-content:center;font-size:20px;letter-spacing:0}
 #cap3{position:relative;display:flex;padding:4px;isolation:isolate}#cap3>i{position:absolute;z-index:-1;top:4px;bottom:4px;left:0;width:var(--tw,0);transform:translateX(var(--tx,4px));background:#fff;border-radius:99px;transition:transform .45s cubic-bezier(.3,1.35,.4,1),width .45s cubic-bezier(.3,1.35,.4,1)}
 #cap3>:not(i){height:40px;padding:0 17px;display:flex;align-items:center;border-radius:99px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:#ffffffc7;transition:color .25s}#cap3>:not(i):hover{color:#fff}#cap3>.on,#cap3>.on:hover{color:#0b0c11}
 @media(max-width:400px){#cap3>:not(i){padding:0 11px;font-size:14px}}
@@ -40,7 +40,7 @@ body.ms :focus-visible{outline:0}
 #stroje .t{padding-right:24px}.zd{position:absolute;top:16px;right:18px;font-size:12px;color:#ffffffb8}#stroje .t p{text-wrap:balance}
 .op{position:absolute;right:16px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--lime);color:#0b0d14;display:grid;place-items:center;font-size:21px;font-weight:700}
 </style>
-<nav aria-label="Hlavná"><a id="logo" href="#">Marek</a><div class="gl" id="cap3"><i aria-hidden="true"></i><a href="#" id="n1">Portfólio</a><a href="#stroje" id="n2">Vybavenie</a><button id="kon" aria-expanded="false">Kontakt</button></div></nav>
+<nav aria-label="Hlavná"><a id="logo" href="#" aria-label="Marek Pouchlý"><span>Marek</span><b>POUCHLÝ</b></a><div class="gl" id="cap3"><i aria-hidden="true"></i><a href="#" id="n1">Portfólio</a><a href="#stroje" id="n2">Vybavenie</a><button id="kon" aria-expanded="false">Kontakt</button></div></nav>
 <div id="msg" hidden><p>Potrebuješ diel na mieru?</p><a href="https://www.instagram.com/marekpouchly" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg><span>Napíš mi na Instagram<small>@marekpouchly</small></span></a></div>
 <main class="home" id="home">
 <h1>Vybrané práce</h1>
@@ -153,7 +153,7 @@ sl.addEventListener('scroll',()=>{if(!D[open])return;const i=at()%D[open].s.leng
 sl.addEventListener('touchstart',()=>clearTimeout(tm),{passive:true});sl.addEventListener('touchend',()=>{clearTimeout(tm);tm=setTimeout(park,200)},{passive:true});
 $('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);$('seg').onclick=e=>{const b=e.target.closest('button');if(b)go([...$('seg').children].indexOf(b)-gi)};
 const compare=f=>{const h=f.querySelector('button');let on=0;const at=x=>{x=Math.max(4,Math.min(96,x));sl.querySelectorAll('.cmp').forEach(c=>{c.style.setProperty('--x',x+'%');c.querySelector('button').setAttribute('aria-valuenow',Math.round(x))})};h.onpointerdown=e=>{on=1;h.setPointerCapture(e.pointerId)};h.onpointermove=e=>{if(on){const r=f.getBoundingClientRect();at((e.clientX-r.left)/r.width*100)}};h.onpointerup=h.onpointercancel=()=>on=0;h.onkeydown=e=>{const v=+h.getAttribute('aria-valuenow');if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.preventDefault();e.stopPropagation();at(v+(e.key=='ArrowLeft'?-5:5))}}};
-const show=k=>{if(k&&!open)top=home.scrollTop;open=k;const m=k=='stroje';home.hidden=!!k;$('stroje').hidden=!m;$('det').hidden=!k||m;const dt=k&&!m;$('cap3').hidden=!!dt;$('logo').textContent=dt?'←':'Marek';$('logo').className=dt?'gl b':'';dt?$('logo').setAttribute('aria-label','Späť na portfólio'):$('logo').removeAttribute('aria-label');$('msg').hidden=true;$('logo').style.translate=dt||innerWidth>899?'':`0 ${-(m?$('stroje').scrollTop:top||0)}px`;seg();
+const show=k=>{if(k&&!open)top=home.scrollTop;open=k;const m=k=='stroje';home.hidden=!!k;$('stroje').hidden=!m;$('det').hidden=!k||m;const dt=k&&!m;$('cap3').hidden=!!dt;$('logo').innerHTML=dt?'←':'<span>Marek</span><b>POUCHLÝ</b>';$('logo').className=dt?'gl b':'';$('logo').setAttribute('aria-label',dt?'Späť na portfólio':'Marek Pouchlý');$('msg').hidden=true;$('logo').style.translate=dt||innerWidth>899?'':`0 ${-(m?$('stroje').scrollTop:top||0)}px`;seg();
  if(!k||m){sl.querySelectorAll('video').forEach(v=>v.pause());tint('');if(!k)home.scrollTop=top;return}
 
  const p=D[k];mark(Object.keys(D).indexOf(k));sl.innerHTML=[0,1,2].map(()=>p.s.map(slide).join('')).join('');[...sl.children].forEach((f,i)=>{if(i<p.s.length||i>=2*p.s.length){f.setAttribute('aria-hidden',true);f.querySelectorAll('button').forEach(b=>b.tabIndex=-1)}});$('seg').innerHTML=p.s.map((s,i)=>`<button aria-label="${s[1]}"></button>`).join('');$('nm').textContent=p.n;$('ds').textContent=p.d;$('fx').hidden=!p.f.length;$('fx').innerHTML=p.f.map(x=>`<span class="gl">${x}</span>`).join('');tj=p.s.length;sl.scrollLeft=tj*fw();$('det').scrollTop=0;set(0);sl.querySelectorAll('.cmp').forEach(compare)};
