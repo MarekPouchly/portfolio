@@ -39,7 +39,7 @@ body.ms :focus-visible{outline:0}
 #stroje .t{padding-right:24px}.zd{position:absolute;top:16px;right:18px;font-size:12px;color:#ffffffb8}#stroje .t p{text-wrap:balance}
 .op{position:absolute;right:16px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--lime);color:#0b0d14;display:grid;place-items:center;font-size:21px;font-weight:700}
 </style>
-<nav aria-label="Hlavná"><a id="logo" href="#">Marek</a><div class="gl" id="cap3"><i aria-hidden="true"></i><a href="#" id="n1">Práce</a><a href="#stroje" id="n2">Stroje</a><button id="kon" aria-expanded="false" hidden>Kontakt</button></div></nav>
+<nav aria-label="Hlavná"><a id="logo" href="#">Marek</a><div class="gl" id="cap3"><i aria-hidden="true"></i><a href="#" id="n1">Portfólio</a><a href="#stroje" id="n2">Dielňa</a><button id="kon" aria-expanded="false" hidden>Kontakt</button></div></nav>
 <div id="msg" class="gl" hidden></div>
 <main class="home" id="home">
 <h1>Vybrané práce</h1>
@@ -143,7 +143,7 @@ sl.addEventListener('scroll',()=>{if(!D[open])return;const i=at()%D[open].s.leng
 sl.addEventListener('touchstart',()=>clearTimeout(tm),{passive:true});sl.addEventListener('touchend',()=>{clearTimeout(tm);tm=setTimeout(park,200)},{passive:true});
 $('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);$('seg').onclick=e=>{const b=e.target.closest('button');if(b)go([...$('seg').children].indexOf(b)-gi)};
 const compare=f=>{const h=f.querySelector('button');let on=0;const at=x=>{x=Math.max(4,Math.min(96,x));sl.querySelectorAll('.cmp').forEach(c=>{c.style.setProperty('--x',x+'%');c.querySelector('button').setAttribute('aria-valuenow',Math.round(x))})};h.onpointerdown=e=>{on=1;h.setPointerCapture(e.pointerId)};h.onpointermove=e=>{if(on){const r=f.getBoundingClientRect();at((e.clientX-r.left)/r.width*100)}};h.onpointerup=h.onpointercancel=()=>on=0;h.onkeydown=e=>{const v=+h.getAttribute('aria-valuenow');if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.preventDefault();e.stopPropagation();at(v+(e.key=='ArrowLeft'?-5:5))}}};
-const show=k=>{if(k&&!open)top=home.scrollTop;open=k;const m=k=='stroje';home.hidden=!!k;$('stroje').hidden=!m;$('det').hidden=!k||m;const dt=k&&!m;$('cap3').hidden=!!dt;$('logo').textContent=dt?'←':'Marek';$('logo').className=dt?'gl b':'';dt?$('logo').setAttribute('aria-label','Späť na práce'):$('logo').removeAttribute('aria-label');$('msg').hidden=true;seg();
+const show=k=>{if(k&&!open)top=home.scrollTop;open=k;const m=k=='stroje';home.hidden=!!k;$('stroje').hidden=!m;$('det').hidden=!k||m;const dt=k&&!m;$('cap3').hidden=!!dt;$('logo').textContent=dt?'←':'Marek';$('logo').className=dt?'gl b':'';dt?$('logo').setAttribute('aria-label','Späť na portfólio'):$('logo').removeAttribute('aria-label');$('msg').hidden=true;seg();
  if(!k||m){sl.querySelectorAll('video').forEach(v=>v.pause());tint('');if(!k)home.scrollTop=top;return}
 
  const p=D[k];mark(Object.keys(D).indexOf(k));sl.innerHTML=[0,1,2].map(()=>p.s.map(slide).join('')).join('');[...sl.children].forEach((f,i)=>{if(i<p.s.length||i>=2*p.s.length){f.setAttribute('aria-hidden',true);f.querySelectorAll('button').forEach(b=>b.tabIndex=-1)}});$('seg').innerHTML=p.s.map((s,i)=>`<button aria-label="${s[1]}"></button>`).join('');$('nm').textContent=p.n;$('ds').textContent=p.d;$('fx').hidden=!p.f.length;$('fx').innerHTML=p.f.map(x=>`<span class="gl">${x}</span>`).join('');tj=p.s.length;sl.scrollLeft=tj*fw();$('det').scrollTop=0;set(0);sl.querySelectorAll('.cmp').forEach(compare)};
