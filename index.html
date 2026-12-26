@@ -150,6 +150,15 @@ h1,h2{letter-spacing:-.03em}#logo{letter-spacing:-.03em}
 #home .p h2{font-size:clamp(20px,1.85vw,32px)}#home .p .t{padding:0 22px 18px}
 #home .p .op{display:grid;width:40px;height:40px;right:16px;top:16px;bottom:auto;font-size:18px;opacity:0;translate:-6px 0;transition:opacity .25s,translate .25s}#home .p:hover .op,#home .p:focus-visible .op{opacity:1;translate:0}}
 @media (orientation:landscape) and (max-height:520px){.home .u{display:none}#home .p{height:calc(100svh - 80px)}#home .p .t{padding:0 10px 14px 12px}#home .p h2{font-size:16px;white-space:normal}#home .p .op{display:none}}
+/* písmo: pokojnejšia mierka */
+.home h1{font-size:28px;letter-spacing:-.022em;line-height:1.1;margin-bottom:0}.home .u{font-size:16px;margin:-8px 4px 6px}
+#logo{font-size:20px;letter-spacing:-.022em}#home .p h2{letter-spacing:-.012em}#stroje .p h2{letter-spacing:-.018em}.i h2{letter-spacing:-.022em;line-height:1.05}
+#home .ph::after{inset:-1px}
+@media (max-width:899px) and (orientation:portrait){.i h2{font-size:clamp(27px,7.5vw,48px)}.i>p.d{font-size:16px}#cap{font-size:15px;color:#ffffffd9}#cap3>:not(i){font-size:15px}
+#home .p{height:max(116px,(100svh - 283px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/3)}#stroje .p{height:max(200px,(100svh - 224px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/2)}}
+@media (min-width:600px) and (max-width:899px) and (orientation:portrait){.home h1{font-size:40px}.home .u,.i>p.d{font-size:19px}#home .p{height:calc((100svh - 330px)/3)}}
+@media (min-width:900px),(orientation:landscape){.home h1{font-size:clamp(32px,3vw,48px)}.home .u{margin:-14px 4px 4px;font-size:clamp(16px,1.25vw,19px)}.i h2{font-size:clamp(28px,3.1vw,48px)}#home .p{height:clamp(190px,(100svh - 236px)/2,400px)}}
+@media (orientation:landscape) and (max-height:520px){#home .p{height:calc(100svh - 80px)}.i h2{font-size:25px}}
 </style>
 
 <script>{
