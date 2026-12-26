@@ -74,7 +74,7 @@ body.mi .cmp button{top:80%}@media (max-width:599px) and (orientation:portrait){
 ::view-transition-group(foto){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.9,.2,1)}
 </style>
 <section id="det" hidden><div class="ph"><div id="sl"></div></div><div class="seg" id="seg"></div>
-<div class="i"><p id="cap" aria-live="polite"></p><h2 id="nm"></h2><p class="d" id="ds"></p><div class="f" id="fx"></div><div class="ar"><button class="gl" id="pv" aria-label="Predchádzajúca">←</button><button class="gl" id="nx" aria-label="Ďalšia">→</button></div></div></section>
+<div class="i"><p id="cap" aria-live="polite"></p><h2 id="nm"></h2><p class="d" id="ds"></p><div class="f" id="fx"></div><div class="ar" id="arw"><button class="gl" id="pv" aria-label="Predchádzajúca">←</button><button class="gl" id="nx" aria-label="Ďalšia">→</button></div></div></section>
 
 <style>
 /* tablet on its side, laptop, monitor, phone on its side */
@@ -100,6 +100,23 @@ nav{top:8px}.home,#det:not([hidden]){padding-top:64px;padding-bottom:12px}.home 
 @media (orientation:landscape) and (max-height:520px){#home{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}#home .p{height:calc(100svh - 80px)}#home .p .t,#home .p .t{padding:0 10px 14px 12px}#home .p h2,#home .p h2{font-size:18px}#home .p p,#home .p p,#home .p .op{display:none}#home .ph::after{background:linear-gradient(transparent 40%,#08090de6)}}
 /* upright tablet */
 @media (min-width:600px) and (max-width:899px) and (orientation:portrait){.home{padding-inline:32px;gap:18px}.p{height:calc((100svh - 206px)/2)}#home .p{height:calc((100svh - 224px)/3)}.i{padding-inline:40px}.p p,.i>p.d{font-size:20px}#det .ph{height:60svh}.seg{left:40px;right:40px;top:calc(60svh - 58px)}.i{margin-top:calc(60svh - 26px)}.cmp img{inset:0;height:100%;aspect-ratio:auto}.cmp i{top:0;height:100%}.cmp button{top:48%}}
+</style>
+
+<style>
+/* upright phone and tablet: the whole screen swipes, controls sit by the thumb */
+@media (max-width:899px) and (orientation:portrait){
+#det{--ph:min(125vw,100svh - 312px);--by:calc(100svh - 72px);overflow:hidden}
+#det .ph{height:100svh;-webkit-mask:none;mask:none}
+#sl>figure{height:100%}#sl picture{display:block;height:var(--ph)}
+#sl img,#sl .vd{-webkit-mask:linear-gradient(#000 64%,transparent);mask:linear-gradient(#000 64%,transparent)}
+#sl>.vd{height:var(--ph)}
+.cmp img{inset:0 0 auto;width:100%;height:var(--ph);aspect-ratio:auto}.cmp i{top:0;height:calc(var(--ph)*.8)}.cmp button,body.mi .cmp button{top:calc(var(--ph)*.62)}.cmp em{top:74px}
+.i{margin-top:calc(var(--ph) - 26px);pointer-events:none}
+.ar{display:flex;position:fixed;left:0;right:0;top:var(--by);justify-content:space-between;padding:0 16px;margin:0}
+.ar button{pointer-events:auto;width:56px;height:56px;font-size:22px;touch-action:manipulation}.ar button:active{background:var(--lime);color:#0b0c11}
+.seg{left:92px;right:92px;top:var(--by);height:56px;align-items:center;gap:6px}.seg button{height:56px}.seg button::after{inset:26px 0}
+}
+@media (min-width:600px) and (max-width:899px) and (orientation:portrait){#det{--ph:min(110vw,100svh - 380px)}#det .ph{height:100svh}.ar{padding:0 32px}.seg{left:120px;right:120px;top:var(--by)}.i{margin-top:calc(var(--ph) - 26px)}}
 </style>
 
 <script>{
