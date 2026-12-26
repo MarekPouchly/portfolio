@@ -6,14 +6,14 @@
 <meta property="og:title" content="Marek | Diely na mieru, 3D modelovanie a tlač"><meta property="og:description" content="Vybrané práce: deflektor, rámik na rádio, rukoväť na pílku a ďalšie."><meta property="og:type" content="website"><meta property="og:url" content="https://marekpouchly.github.io/portfolio/"><meta property="og:image" content="https://marekpouchly.github.io/portfolio/img/pilka.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c6ff2e'/%3E%3Cpath d='M8 23V9l8 9 8-9v14' fill='none' stroke='%230b0c11' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0b0c11;--lime:#c6ff2e}
 *{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
 body{background:var(--bg);color:#fff;font:16px/1.45 "Inter Tight",system-ui,sans-serif;overflow:hidden;transition:background .6s}
 body.d{--bg:#13060a}body.r{--bg:#07101a}body.pi{--bg:#0d1012}body.li{--bg:#0a1024}body.mi{--bg:#170907}body.ly{--bg:#0c0f14}
 h1,h2,p,figure{margin:0}h1,h2{font-weight:600;letter-spacing:-.045em;line-height:.94;text-wrap:balance}img,video{display:block}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-:focus-visible{outline:2px solid var(--lime);outline-offset:3px}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}[hidden]{display:none!important}#home[hidden],#stroje[hidden]{display:grid!important;visibility:hidden}html,body{overscroll-behavior:none}body.now,body.now *{transition:none!important}
 .gl{background:color-mix(in srgb,var(--bg) 46%,#ffffff14);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 1px 0 #ffffff52,inset 0 0 0 1px #ffffff1f,0 8px 30px #00000040;border-radius:999px}
 .ph{position:absolute;inset:0 0 auto;height:min(125vw,68svh);-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
 .ph img{width:100%;height:100%;object-fit:cover}
@@ -43,22 +43,22 @@ body.ms :focus-visible{outline:0}
 <div id="msg" class="gl" hidden></div>
 <main class="home" id="home">
 <h1>Vybrané práce</h1>
-<a class="p" href="#deflektor" data-k="deflektor"><div class="ph"><img src="img/karta-deflektor-v.jpg" style="object-position:50% 14%" alt="Priehľadný deflektor na dvoch čiernych úchytoch"></div><div class="t"><h2>Deflektor MX-5</h2><p>Vyšší, z polykarbonátu, na vlastných úchytoch</p></div><span class="op" aria-hidden="true">→</span></a>
-<a class="p" href="#ramik" data-k="ramik"><div class="ph"><img src="img/karta-ramik-v.jpg" style="object-position:50% 14%" alt="Čierny rámik na autorádio"></div><div class="t"><h2>Rámik na rádio</h2><p>Nový displej, nový rámik, presne na mieru</p></div><span class="op" aria-hidden="true">→</span></a>
-<a class="p" href="#pilka" data-k="pilka"><div class="ph"><img src="img/karta-pilka.jpg" style="object-position:50% 12%" alt="Čierna rukoväť na ručnej pílke"></div><div class="t"><h2>Rukoväť na pílku</h2><p>Nová namiesto odlomenej drevenej</p></div><span class="op" aria-hidden="true">→</span></a>
-<a class="p" href="#lista" data-k="lista"><div class="ph"><img src="img/karta-lista.jpg" style="object-position:50% 12%" alt="Prasknutá modrá lišta a vedľa nej nová biela"></div><div class="t"><h2>Lišta do chladničky</h2><p>Nový kus podľa prasknutého originálu</p></div><span class="op" aria-hidden="true">→</span></a>
-<a class="p" href="#mixer" data-k="mixer"><div class="ph"><img src="img/karta-mixer.jpg" style="object-position:50% 12%" alt="Zlomený biely unášač a vedľa neho nový oranžový"></div><div class="t"><h2>Unášač do mixéra</h2><p>Náhrada za zlomený kus</p></div><span class="op" aria-hidden="true">→</span></a>
-<a class="p" href="#lyze" data-k="lyze"><div class="ph"><img src="img/karta-lyze.jpg" style="object-position:50% 12%" alt="Pôvodná čierna krytka a vedľa nej nová"></div><div class="t"><h2>Krytka na staré lyže</h2><p>Nový kus podľa originálu</p></div><span class="op" aria-hidden="true">→</span></a>
+<a class="p" href="#deflektor" data-k="deflektor"><div class="ph"><img src="img/karta-deflektor-v.webp" style="object-position:50% 14%" alt="Priehľadný deflektor na dvoch čiernych úchytoch"></div><div class="t"><h2>Deflektor MX-5</h2><p>Vyšší, z polykarbonátu, na vlastných úchytoch</p></div><span class="op" aria-hidden="true">→</span></a>
+<a class="p" href="#ramik" data-k="ramik"><div class="ph"><img src="img/karta-ramik-v.webp" style="object-position:50% 14%" alt="Čierny rámik na autorádio"></div><div class="t"><h2>Rámik na rádio</h2><p>Nový displej, nový rámik, presne na mieru</p></div><span class="op" aria-hidden="true">→</span></a>
+<a class="p" href="#pilka" data-k="pilka"><div class="ph"><img src="img/karta-pilka.webp" style="object-position:50% 12%" alt="Čierna rukoväť na ručnej pílke"></div><div class="t"><h2>Rukoväť na pílku</h2><p>Nová namiesto odlomenej drevenej</p></div><span class="op" aria-hidden="true">→</span></a>
+<a class="p" href="#lista" data-k="lista"><div class="ph"><img src="img/karta-lista.webp" style="object-position:50% 12%" alt="Prasknutá modrá lišta a vedľa nej nová biela"></div><div class="t"><h2>Lišta do chladničky</h2><p>Nový kus podľa prasknutého originálu</p></div><span class="op" aria-hidden="true">→</span></a>
+<a class="p" href="#mixer" data-k="mixer"><div class="ph"><img src="img/karta-mixer.webp" style="object-position:50% 12%" alt="Zlomený biely unášač a vedľa neho nový oranžový"></div><div class="t"><h2>Unášač do mixéra</h2><p>Náhrada za zlomený kus</p></div><span class="op" aria-hidden="true">→</span></a>
+<a class="p" href="#lyze" data-k="lyze"><div class="ph"><img src="img/karta-lyze.webp" style="object-position:50% 12%" alt="Pôvodná čierna krytka a vedľa nej nová"></div><div class="t"><h2>Krytka na staré lyže</h2><p>Nový kus podľa originálu</p></div><span class="op" aria-hidden="true">→</span></a>
 </main>
 <section class="home" id="stroje" hidden>
 <h1>S čím pracujem</h1>
-<div class="p"><div class="ph"><img src="img/tlaciaren.jpg?v=2" alt="3D tlačiareň Bambu Lab X2D"></div><div class="t"><h2>Bambu Lab X2D</h2><p>3D tlačiareň s dvomi tryskami. Diel tlačí z jedného materiálu, podpery z druhého.</p></div><small class="zd">Foto: Bambu Lab</small></div>
-<div class="p"><div class="ph"><img src="img/skener.jpg?v=2" alt="Ručný 3D skener Bambu Lab S1"></div><div class="t"><h2>Bambu Lab S1</h2><p>3D skener. Laserom nasníma skutočný diel a v počítači je z neho 3D model.</p></div><small class="zd">Foto: Bambu Lab</small></div>
+<div class="p"><div class="ph"><img src="img/tlaciaren.webp" alt="3D tlačiareň Bambu Lab X2D"></div><div class="t"><h2>Bambu Lab X2D</h2><p>3D tlačiareň s dvomi tryskami. Diel tlačí z jedného materiálu, podpery z druhého.</p></div><small class="zd">Foto: Bambu Lab</small></div>
+<div class="p"><div class="ph"><img src="img/skener.webp" alt="Ručný 3D skener Bambu Lab S1"></div><div class="t"><h2>Bambu Lab S1</h2><p>3D skener. Laserom nasníma skutočný diel a v počítači je z neho 3D model.</p></div><small class="zd">Foto: Bambu Lab</small></div>
 </section>
 
 <style>
 #det{position:fixed;inset:0;overflow-y:auto}
-#det .ph{height:min(125vw,63svh)}#sl{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#sl::-webkit-scrollbar{display:none}
+#det .ph{height:min(125vw,63svh)}#sl{overscroll-behavior-x:contain;position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#sl::-webkit-scrollbar{display:none}
 #sl>figure{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}.vd{background:#d9d9dd;display:grid;grid-template:100%/100%;place-items:center}#sl video{max-width:100%;max-height:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
 .seg{position:absolute;z-index:3;left:22px;right:22px;top:calc(min(125vw,63svh) - 58px);display:flex;gap:5px}.seg button{flex:1;height:28px;padding:0;position:relative}.seg button::after{content:"";position:absolute;inset:12px 0;border-radius:4px;background:#ffffff4d;transition:background .3s}.seg button[aria-current=true]::after{background:var(--lime)}
 .i{position:relative;z-index:2;margin-top:calc(min(125vw,63svh) - 26px);padding:0 22px calc(20px + env(safe-area-inset-bottom))}
@@ -114,8 +114,8 @@ const tint=c=>{const m=document.body.classList.contains('ms');document.body.clas
 const seg=()=>{const o=!$('msg').hidden,a=o?$('kon'):open=='stroje'?$('n2'):$('n1');$('kon').setAttribute('aria-expanded',o);[$('n1'),$('n2'),$('kon')].forEach(e=>e.classList.toggle('on',e==a));for(const e of[$('n1'),$('n2')])e==a&&(e==$('n2')||!open)?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current');if(!a.offsetWidth)return;$('cap3').style.setProperty('--tx',a.offsetLeft+'px');$('cap3').style.setProperty('--tw',a.offsetWidth+'px')};
 $('kon').onclick=()=>{$('msg').hidden=!$('msg').hidden;seg()};for(const e of[$('n1'),$('n2'),$('logo')])e.addEventListener('click',()=>{$('msg').hidden=true;seg()});
 addEventListener('pointerdown',e=>{document.body.classList.add('ms');if(!$('msg').hidden&&!e.target.closest('#msg,#kon')){$('msg').hidden=true;seg()}});addEventListener('keydown',e=>{if(e.key=='Tab')document.body.classList.remove('ms')});document.fonts?.ready.then(()=>seg());addEventListener('resize',()=>seg());
-const pic=(f,a,l)=>`<picture><source media="(min-width:900px),(orientation:landscape)" srcset="img/${f}.jpg"><img ${l?'loading="lazy"':''} src="img/${f}-v.jpg" alt="${a}"></picture>`;
-const slide=([f,c,a='pred',b='po',ta='Pôvodný nízky deflektor',tb='Nový vyšší deflektor'],i)=>f=='cmp'?`<figure class="cmp"><img src="img/${a}.jpg" alt="${ta}"><img class="n" src="img/${b}.jpg" alt="${tb}">`+'<i></i><em class="gl">Pôvodný</em><em class="gl">Nový</em><button class="gl" role="slider" aria-label="Porovnanie pôvodného a nového" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">‹ ›</button></figure>':f=='video'?`<figure class="vd"><video muted loop playsinline preload="metadata" ${calm?'controls':''} poster="img/model.jpg" src="model.mp4" aria-label="Postup modelovania rukoväte"></video></figure>`:`<figure>${pic(f,c,i)}</figure>`;
+const pic=(f,a,l)=>`<picture><source media="(min-width:900px),(orientation:landscape)" srcset="img/${f}.webp"><img decoding="async" ${l?'':'fetchpriority="high"'} src="img/${f}-v.webp" alt="${a}"></picture>`;
+const slide=([f,c,a='pred',b='po',ta='Pôvodný nízky deflektor',tb='Nový vyšší deflektor'],i)=>f=='cmp'?`<figure class="cmp"><img src="img/${a}.webp" alt="${ta}"><img class="n" src="img/${b}.webp" alt="${tb}">`+'<i></i><em class="gl">Pôvodný</em><em class="gl">Nový</em><button class="gl" role="slider" aria-label="Porovnanie pôvodného a nového" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">‹ ›</button></figure>':f=='video'?`<figure class="vd"><video muted loop playsinline preload="metadata" ${calm?'controls':''} poster="img/model.webp" src="model.mp4" aria-label="Postup modelovania rukoväte"></video></figure>`:`<figure>${pic(f,c,i)}</figure>`;
 const set=i=>{const s=D[open].s;gi=i;$('cap').textContent=s[i][1];[...$('seg').children].forEach((b,k)=>b.setAttribute('aria-current',k==i));$('pv').disabled=!i;$('nx').disabled=i==s.length-1;$('pv').style.opacity=i?1:.35;$('nx').style.opacity=i<s.length-1?1:.35;const v=sl.querySelector('video');if(v){v.muted=true;if(s[i][0]!='video')v.pause();else if(!calm)v.play().catch(()=>v.controls=true)}};
 const go=i=>sl.scrollTo({left:i*sl.clientWidth,behavior:sm});
 sl.addEventListener('scroll',()=>{if(!D[open])return;const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!=gi&&D[open].s[i])set(i)},{passive:true});
@@ -125,13 +125,21 @@ const show=k=>{if(k&&!open)top=home.scrollTop;open=k;const m=k=='stroje';home.hi
  if(!k||m){sl.querySelector('video')?.pause();tint('');if(!k)home.scrollTop=top;return}
 
  const p=D[k];mark(Object.keys(D).indexOf(k));sl.innerHTML=p.s.map(slide).join('');$('seg').innerHTML=p.s.map((s,i)=>`<button aria-label="${s[1]}"></button>`).join('');$('nm').textContent=p.n;$('ds').textContent=p.d;$('fx').hidden=!p.f.length;$('fx').innerHTML=p.f.map(x=>`<span class="gl">${x}</span>`).join('');sl.scrollLeft=0;$('det').scrollTop=0;set(0);const c=sl.querySelector('.cmp');if(c)compare(c)};
-const route=first=>{const h=location.hash.slice(1),k=D[h]||h=='stroje'?h:null;if(k===open&&!first)return;
+let anim=false,vt=null;
+const go2=h=>{anim=true;const u=location.pathname+location.search;try{if(!h){if(history.state?.d){history.back();return}history.replaceState(null,'',u)}else if(history.state?.d)history.replaceState({d:1},'',u+'#'+h);else history.pushState({d:1},'',u+'#'+h)}catch(e){location.hash=h;return}route()};
+document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(!l||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();const h=l.getAttribute('href').slice(1);if(h!=(open||''))go2(h)});
+const route=first=>{const mv=anim;anim=false;const h=location.hash.slice(1),k=D[h]||h=='stroje'?h:null;if(k===open&&!first)return;
  const a=()=>open=='stroje'||k=='stroje'?null:open?sl.querySelector('img'):ps[cur].querySelector('img');
- if(first||calm||!document.startViewTransition){show(k);return}
+ if(first||calm||!mv||!document.startViewTransition){vt?.skipTransition();document.body.classList.add('now');show(k);document.body.classList.add('now');requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('now')));return}
  if(!open&&k!='stroje')mark(Object.keys(D).indexOf(k));const o=a();if(o)o.style.viewTransitionName='foto';
- const t=document.startViewTransition(()=>{if(o)o.style.viewTransitionName='';show(k);const n=a();if(n)n.style.viewTransitionName='foto'});t.finished.finally(()=>document.querySelectorAll('img').forEach(i=>i.style.viewTransitionName=''))};
-addEventListener('hashchange',()=>route());route(1);
-addEventListener('keydown',e=>{if(e.key=='Escape'&&open)location.hash='';const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(!d)return;if(D[open]?.s[gi+d])go(gi+d)});
+ const t=vt=document.startViewTransition(()=>{if(o)o.style.viewTransitionName='';show(k);const n=a();if(n)n.style.viewTransitionName='foto'});t.ready.catch(()=>{});t.finished.finally(()=>{if(vt==t)vt=null;document.querySelectorAll('img').forEach(i=>i.style.viewTransitionName='')})};
+history.scrollRestoration='manual';addEventListener('popstate',()=>route());addEventListener('hashchange',()=>route());route(1);
+// first photo: a swipe to the right anywhere but the very edge (that one belongs to the browser) goes back
+let sx=0,sy=0,sw=false;$('det').addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sw=e.touches.length==1&&sx>32&&gi==0&&sl.scrollLeft<2&&!e.target.closest('button')},{passive:true});
+$('det').addEventListener('touchend',e=>{const t=e.changedTouches[0],x=t.clientX-sx;if(sw&&x>70&&Math.abs(t.clientY-sy)<x*.6)go2('');sw=false},{passive:true});$('det').addEventListener('touchcancel',()=>sw=false,{passive:true});
+// have the first photo of every project ready before it is opened
+const warm=()=>{if(navigator.connection?.saveData)return;const w=matchMedia('(min-width:900px),(orientation:landscape)').matches;for(const k in D){const i=new Image();i.decoding='async';i.src='img/'+D[k].s[0][0]+(w?'':'-v')+'.webp'}};addEventListener('load',()=>setTimeout(warm,600));
+addEventListener('keydown',e=>{if(e.key=='Escape'&&open)go2('');const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(!d)return;if(D[open]?.s[gi+d])go(gi+d)});
 addEventListener('resize',()=>{if(open)sl.scrollLeft=gi*sl.clientWidth});
 }</script>
 </body></html>
