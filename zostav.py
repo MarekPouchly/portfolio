@@ -70,7 +70,22 @@ def main():
     (T / 'index.html').write_text(s)
     pouzite = set(re.findall(r'img/[\w.-]+', s)) | {f'img/{x[k]}{v}.webp' for p in prace for x in p['fotky'] for k in ('foto', 'pred', 'po', 'plagat') if k in x for v in (('', '-v') if k == 'foto' else ('',))}
     navyse = sorted(str(f.relative_to(T)) for f in (T / 'img').iterdir() if str(f.relative_to(T)) not in pouzite)
-    k = re.sub(r'\{\{(\w+)\}\}', lambda m: (Z / {'PISMO': 'pismo.css', 'STYL': 'kalkulacka.css', 'SKRIPT': 'kalkulacka.js'}[m.group(1)]).read_text(), (Z / 'kalkulacka.html').read_text())
+    # kalkulačka: menu a jeho štýl sa preberajú z hlavnej stránky, aby boli vždy rovnaké
+    menu = re.search(r'<nav aria-label="Hlavná">.*?</nav><div id="scrim"></div>\n<div id="msg" hidden>.*?</div>\n', s, re.S).group(0)
+    menu = menu.replace('id="logo" href="#"', 'id="logo" href="../"').replace('href="#" id="n1"', 'href="../" id="n1"').replace('href="#stroje"', 'href="../#stroje"').replace('href="kalkulacka/"', 'href="./"')
+    riadky, blok = [], None
+    for r in (Z / 'styl.css').read_text().splitlines():
+        if r.startswith('@media'):
+            blok = [r]
+        elif blok is not None and r == '}':
+            if len(blok) > 1:
+                riadky += blok + ['}']
+            blok = None
+        elif r.startswith(('@view-transition', '@keyframes ms')) or re.match(r'[^{]*(\bnav\b|#logo|#cap3|#mb|#scrim|#msg|\.gl\b|\.ig\b|body\.ms)', r) and not r.startswith(('/*', '#det', '.cmp')):
+            (riadky if blok is None else blok).append(r)
+    kusy = {'MENU': menu, 'MENU_STYL': '\n'.join(riadky), 'CENNIK': (T / 'kalkulacka/cennik.js').read_text(), 'CENA': (T / 'kalkulacka/cena.js').read_text()}
+    kusy.update({a: (Z / b).read_text() for a, b in (('PISMO', 'pismo.css'), ('STYL', 'kalkulacka.css'), ('SKRIPT', 'kalkulacka.js'))})
+    k = re.sub(r'\{\{(\w+)\}\}', lambda m: kusy[m.group(1)], (Z / 'kalkulacka.html').read_text())
     (T / 'kalkulacka/index.html').write_text(k)
     print(f'index.html: {len(s) // 1024} kB, prác: {len(prace)}' + (f'\nnepoužité obrázky: {", ".join(navyse)}' if navyse else ''))
 

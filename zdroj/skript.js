@@ -4,6 +4,8 @@ $('kon').onclick=()=>{$('msg').hidden=!$('msg').hidden;seg()};for(const e of[$('
 // on a phone the logo scrolls away with the equipment page
 const stroje=$('stroje');stroje.addEventListener('scroll',()=>{if(!$('cap3').hidden)$('logo').style.translate=matchMedia('(max-width:899px) and (orientation:portrait)').matches?`0 ${-stroje.scrollTop}px`:''},{passive:true});
 addEventListener('pointerdown',e=>{document.body.classList.add('ms');if(!$('msg').hidden&&!e.target.closest('#msg,#kon')){$('msg').hidden=true;seg()}});addEventListener('keydown',e=>{if(e.key=='Tab')document.body.classList.remove('ms')});document.fonts?.ready.then(seg);addEventListener('resize',seg);
+// arriving from the calculator: the highlight slides over from its tab
+addEventListener('pagereveal',e=>e.viewTransition?.ready.then(()=>{const c=$('cap3'),i=c.firstElementChild,f=$('n3');if(open&&open!='stroje'||!f.offsetWidth)return;i.style.transition='none';c.style.setProperty('--tx',f.offsetLeft+'px');c.style.setProperty('--tw',f.offsetWidth+'px');void i.offsetWidth;i.style.transition='';seg()}).catch(()=>{}));
 const esc=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 // one picture of a project: photo, before/after slider or video
 const photo=(x,i)=>`<figure><picture><source media="(min-width:900px),(orientation:landscape)" srcset="img/${x.foto}.webp"><img decoding="async" ${i?'':'fetchpriority="high"'} src="img/${x.foto}-v.webp" alt="${esc(x.popis)}"></picture></figure>`;
@@ -69,3 +71,4 @@ history.scrollRestoration='manual';for(const t of['load','pageshow'])addEventLis
 const warm=()=>{if(navigator.connection?.saveData)return;const w=matchMedia('(min-width:900px),(orientation:landscape)').matches;for(const k in D){const i=new Image();i.decoding='async';i.src='img/'+D[k].s[0].foto+(w?'':'-v')+'.webp'}};addEventListener('load',()=>setTimeout(warm,600));
 addEventListener('keydown',e=>{if(e.key=='Escape'&&nav.classList.contains('mo')){mo(false);$('mb').focus();return}if(e.key=='Escape'&&open)go2('');const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(!d)return;if(D[open])go(d);else if(!open)rgo(d)});
 addEventListener('resize',()=>{if(!open)rpos(cur);if(D[open]){tj=D[open].s.length+gi;sl.scrollLeft=tj*fw()}});
+$('n3').addEventListener('click',()=>{try{sessionStorage.karta=open=='stroje'?'n2':'n1'}catch{}});

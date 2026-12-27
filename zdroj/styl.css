@@ -16,7 +16,12 @@ body.now,body.now *{transition:none!important}
 .ph{position:absolute;inset:0 0 auto}
 .ph img{width:100%;height:100%;object-fit:cover}
 
-/* hlavička a menu */
+/* prelínanie medzi portfóliom a kalkulačkou, rovnaké ako vo vnútri stránky */
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+}
+
+/* hlavička a menu (preberá ich aj kalkulačka, pozri zostav.py) */
 nav{position:fixed;z-index:9;inset:max(14px,env(safe-area-inset-top)) 16px auto;display:flex;justify-content:space-between;align-items:center;pointer-events:none;view-transition-name:lista}
 nav>*{pointer-events:auto}
 #logo{height:44px;display:inline-flex;align-items:center;padding:0 4px;font-weight:700;font-size:20px;letter-spacing:-.022em}
