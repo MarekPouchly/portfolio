@@ -33,9 +33,8 @@
   "nazov": "Rukoväť na pílku",
   "kratko": "Nová namiesto odlomenej drevenej",
   "popis": "Z drevenej rukoväte ostal len odlomený kus. Novú som vymodeloval podľa fotky s pravítkom, na celú dlaň a na pôvodný rám.",
-  "diel": "zel-pilka2",
-  "alt": "Zelená rukoväť na ručnej pílke",
-  "strih": true,
+  "diel": "zel-pilka3",
+  "alt": "Nová zelená rukoväť na pílku",
   "fotky": [
    {"foto": "pilka", "popis": "Hotová na pílke"},
    {"foto": "stara", "popis": "Pôvodná, odfotená s pravítkom"},
@@ -48,7 +47,7 @@
   "nazov": "Lišta do chladničky",
   "kratko": "Nový kus podľa prasknutého originálu",
   "popis": "Pôvodná posuvná lišta praskla. Nová má rovnaké plôšky, háčiky aj značky zámku.",
-  "diel": "zel-lista2",
+  "diel": "zel-lista3",
   "alt": "Nová zelená lišta do chladničky",
   "fotky": [
    {"foto": "lista-ciste", "popis": "Pôvodná modrá, nová biela"},
@@ -80,9 +79,9 @@
   "nazov": "Krytka na staré lyže",
   "kratko": "Nový kus podľa originálu",
   "popis": "Diel zo starého typu lyží, tvar som prekreslil podľa originálu. Nová krytka má rovnakú dutinu, bočné lišty aj drážky zospodu.",
-  "diel": "zel-lyze3",
+  "diel": "zel-lyze4",
   "alt": "Nová zelená krytka na staré lyže",
-  "sirka": 68,
+  "sirka": 80,
   "fotky": [
    {"foto": "kryt", "popis": "Pôvodná vľavo, nová vpravo"},
    {"foto": "kryt-dutina", "popis": "Dutina a bočné lišty"},
