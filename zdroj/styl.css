@@ -300,3 +300,7 @@ nav{top:8px}
 @keyframes tg{from{opacity:0;transform:translateY(8px)}}
 @keyframes cd{from{scale:1}to{scale:0 1}}
 @keyframes lev{0%,to{transform:translateY(var(--l,5px)) rotate(-.35deg)}50%{transform:translateY(calc(var(--l,5px)*-1)) rotate(.35deg)}}
+
+@media (orientation:landscape) and (max-width:760px){
+#cap3>:not(i){padding:0 10px;font-size:14px}
+}

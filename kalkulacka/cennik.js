@@ -12,6 +12,7 @@ self.CENNIK = {
   kus: 0.5,           // odobratie z platne, kontrola a balenie jedného kusa
   podpery: 0.03,      // odstránenie podpier za každý cm² plochy, ktorej sa dotýkajú
   minimum: 8.0,       // najmenšia cena objednávky
-  zlavaSeria: 0.30,   // najväčšia zľava z hodiny tlače pri sérii
-  zlavaOd: 50         // od koľkých kusov platí celá zľava
+  zlavaSeria: 0.20,   // najväčšia zľava z hodiny tlače pri sérii
+  zlavaOd: 50,        // od koľkých kusov platí celá zľava
+  dopyt: ''           // adresa skriptu, ktorý pošle dopyt mailom; prázdne = dopyt sa skopíruje pre Instagram
 };
