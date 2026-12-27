@@ -79,9 +79,9 @@
   "nazov": "Krytka na staré lyže",
   "kratko": "Nový kus podľa originálu",
   "popis": "Diel zo starého typu lyží, tvar som prekreslil podľa originálu. Nová krytka má rovnakú dutinu, bočné lišty aj drážky zospodu.",
-  "diel": "zel-lyze4",
+  "diel": "zel-lyze5",
   "alt": "Nová zelená krytka na staré lyže",
-  "sirka": 80,
+  "sirka": 86,
   "fotky": [
    {"foto": "kryt", "popis": "Pôvodná vľavo, nová vpravo"},
    {"foto": "kryt-dutina", "popis": "Dutina a bočné lišty"},
