@@ -32,8 +32,8 @@ def karta(p, prva):
     styl, s = '', p.get('sirka')
     if s:  # užší diel: menšia šírka, susedia sa prisunú, aby stále vykúkali
         w = round(s * 0.825)
-        styl = f' style="--s:{s}%;--kp:{round((102 - s) / 2 / s * 100)}%;--S:{w}%;--kw:{round((92 - w) / 2 / w * 100)}%"'
-    velkosti = '(min-width:900px) 32vw,58vw' if s else '(min-width:900px) 45vw,76vw'
+        styl = f' style="--s:{s}%;--S:{w}%"'
+    velkosti = '(min-width:900px) 32vw,58vw' if s else '(min-width:900px) 50vw,84vw'
     return (f'<a class="w{" fade" if p.get("strih") else ""}" href="#{p["id"]}" data-k="{p["id"]}" data-n="{e(p["nazov"])}" data-p="{e(p["kratko"])}" aria-label="{e(p["nazov"])}"{styl}>'
             f'<img src="img/{f}.webp" srcset="img/{f}.webp {sirka_webp(f"img/{f}.webp")}w, img/{f}-l.webp {sirka_webp(f"img/{f}-l.webp")}w" sizes="{velkosti}" alt="{e(p["alt"])}" draggable="false"{" fetchpriority=high" if prva else ""} decoding="async"></a>')
 
