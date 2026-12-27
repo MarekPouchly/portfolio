@@ -1,0 +1,92 @@
+[
+ {
+  "id": "deflektor",
+  "nazov": "Deflektor MX-5",
+  "kratko": "Vyšší, z polykarbonátu, na vlastných úchytoch",
+  "popis": "Pôvodný bol malý a pri vyššej rýchlosti fúkal vodičovi vietor na šiju. Navrhol som preto nový, vyšší.",
+  "diel": "zel-deflektor3",
+  "alt": "Priehľadný deflektor na dvoch zelených úchytoch",
+  "fotky": [
+   {"foto": "mx5", "popis": "Hotový v aute"},
+   {"typ": "porovnanie", "popis": "Potiahni a porovnaj", "pred": "pred", "po": "po", "altPred": "Pôvodný nízky deflektor", "altPo": "Nový vyšší deflektor"},
+   {"foto": "uchyty", "popis": "Úchyty ešte na podperách"},
+   {"foto": "spoj", "popis": "Úchyt nasadený na doske"},
+   {"foto": "doska", "popis": "Doska v ochrannej fólii"}
+  ]
+ },
+ {
+  "id": "ramik",
+  "nazov": "Rámik na autorádio",
+  "kratko": "Nový displej, nový rámik, presne na mieru",
+  "popis": "Nové rádio malo iný displej a pôvodný rámik k nemu nesedel. Nový drží v palubnej doske na vlastných západkách.",
+  "diel": "zel-ramik3",
+  "alt": "Zelený rámik na autorádio",
+  "fotky": [
+   {"foto": "ramik", "popis": "Hotový v aute"},
+   {"foto": "podpery", "popis": "Tlač šikmo na podperách"},
+   {"foto": "zapadky", "popis": "Západky na zadnej strane"},
+   {"foto": "detail", "popis": "Zacvaknutý v palubnej doske"}
+  ]
+ },
+ {
+  "id": "pilka",
+  "nazov": "Rukoväť na pílku",
+  "kratko": "Nová namiesto odlomenej drevenej",
+  "popis": "Z drevenej rukoväte ostal len odlomený kus. Novú som vymodeloval podľa fotky s pravítkom, na celú dlaň a na pôvodný rám.",
+  "diel": "zel-pilka2",
+  "alt": "Zelená rukoväť na ručnej pílke",
+  "strih": true,
+  "fotky": [
+   {"foto": "pilka", "popis": "Hotová na pílke"},
+   {"foto": "stara", "popis": "Pôvodná, odfotená s pravítkom"},
+   {"typ": "video", "popis": "Od fotky po 3D model", "video": "model.mp4", "plagat": "model", "alt": "Postup modelovania rukoväte"},
+   {"foto": "vypln", "popis": "Výplň vnútri počas tlače"}
+  ]
+ },
+ {
+  "id": "lista",
+  "nazov": "Lišta do chladničky",
+  "kratko": "Nový kus podľa prasknutého originálu",
+  "popis": "Pôvodná posuvná lišta praskla. Nová má rovnaké plôšky, háčiky aj značky zámku.",
+  "diel": "zel-lista2",
+  "alt": "Nová zelená lišta do chladničky",
+  "fotky": [
+   {"foto": "lista-ciste", "popis": "Pôvodná modrá, nová biela"},
+   {"foto": "prasklina-ciste", "popis": "Prasklina na origináli"},
+   {"foto": "lista-tlac", "popis": "Tlač nastojato na podperách"},
+   {"foto": "lista-podpery", "popis": "Vetvené podpery zblízka"},
+   {"foto": "haciky-ciste", "popis": "Zadná strana oboch kusov"},
+   {"foto": "zapad-ciste", "popis": "Háčiky na novej lište"}
+  ]
+ },
+ {
+  "id": "mixer",
+  "nazov": "Unášač do mixéra",
+  "kratko": "Náhrada za zlomený kus",
+  "popis": "Pôvodný unášač bol zlomený. Nový má rovnaký tvar a sedí na pôvodnom mieste v mixéri.",
+  "diel": "zel-mixer3",
+  "alt": "Nový zelený unášač do mixéra",
+  "sirka": 80,
+  "fotky": [
+   {"foto": "unasac", "popis": "Pôvodný biely, nový oranžový"},
+   {"typ": "porovnanie", "popis": "Potiahni a porovnaj", "pred": "mixer-pred", "po": "mixer-po", "altPred": "Mixér so zlomeným unášačom", "altPo": "Mixér s novým unášačom", "y": 80},
+   {"foto": "unasac-detail", "popis": "Nový unášač na svojom mieste"},
+   {"foto": "unasac-spodok", "popis": "Oba kusy z druhej strany"},
+   {"foto": "mixer", "popis": "Mixér s novým dielom"}
+  ]
+ },
+ {
+  "id": "lyze",
+  "nazov": "Krytka na staré lyže",
+  "kratko": "Nový kus podľa originálu",
+  "popis": "Diel zo starého typu lyží, tvar som prekreslil podľa originálu. Nová krytka má rovnakú dutinu, bočné lišty aj drážky zospodu.",
+  "diel": "zel-lyze3",
+  "alt": "Nová zelená krytka na staré lyže",
+  "sirka": 68,
+  "fotky": [
+   {"foto": "kryt", "popis": "Pôvodná vľavo, nová vpravo"},
+   {"foto": "kryt-dutina", "popis": "Dutina a bočné lišty"},
+   {"foto": "kryt-spodok", "popis": "Drážky na spodnej strane"}
+  ]
+ }
+]
