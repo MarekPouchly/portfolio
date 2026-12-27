@@ -14,5 +14,5 @@ self.CENNIK = {
   minimum: 8.0,       // najmenšia cena objednávky
   zlavaSeria: 0.20,   // najväčšia zľava z hodiny tlače pri sérii
   zlavaOd: 50,        // od koľkých kusov platí celá zľava
-  dopyt: ''           // adresa skriptu, ktorý pošle dopyt mailom; prázdne = dopyt sa skopíruje pre Instagram
+  dopyt: 'https://script.google.com/macros/s/AKfycbz62nhH2UJTQ7Wn6C5Lly7pZ6R5ALL1NZFKiQ9_EOUQfSFaLOVJvUnN7_OrJGRkRQUJ/exec', // adresa skriptu, ktorý pošle dopyt mailom; prázdne = dopyt sa skopíruje pre Instagram
 };

@@ -66,7 +66,7 @@ main{overflow-x:clip}
 <div id="maj" hidden></div>
 </section></main>
 <button type="button" id="mini" hidden><span>Cena</span><b id="mc"></b></button>
-<script src="cennik.js"></script><script src="cena.js"></script><script type="module">
+<script src="cennik.js?2"></script><script src="cena.js"></script><script type="module">
 const $=i=>document.getElementById(i),C=self.CENNIK,PEV={lahky:{n:'Ľahký',steny:2,vypln:.1,p:'Na ozdoby a skúšku rozmerov.'},bezny:{n:'Bežný',steny:3,vypln:.15,p:'Na väčšinu dielov do domácnosti.'},pevny:{n:'Pevný',steny:5,vypln:.25,p:'Hrubšie steny na namáhané diely.'}},VRS={'0.28':{n:'Rýchly',p:'Vrstvy 0,28 mm, viac ich vidno.'},'0.2':{n:'Bežný',p:'Vrstvy 0,2 mm, dobrý pomer vzhľadu a ceny.'},'0.12':{n:'Jemný',p:'Vrstvy 0,12 mm, hladší povrch, dlhšia tlač.'}};
 const S={mat:'PLA',pev:'bezny',vrs:'0.2',ks:1},M={},f1=(x,d=1)=>x.toLocaleString('sk-SK',{minimumFractionDigits:d,maximumFractionDigits:d}),eur=x=>f1(x,2)+' €';
 let sub1=null,W=null,cis=0,id=0,vys=null,cena=null,meno='',tik=0;
