@@ -37,7 +37,7 @@ body.ms :focus-visible{outline:0}
 #stroje .t{padding-right:24px}.zd{position:absolute;top:16px;right:18px;font-size:12px;color:#ffffffb8}#stroje .t p{text-wrap:balance}
 .op{position:absolute;right:16px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--lime);color:#0b0d14;display:grid;place-items:center;font-size:21px;font-weight:700}
 </style>
-<nav aria-label="Hlavná"><a id="logo" href="#" aria-label="Marek Pouchlý"><b>MP</b><span><span style="display:block">marekpouchlý<em>.</em></span><small>Navrhujem a vyrábam diely na mieru</small></span></a><div class="gl" id="cap3"><i aria-hidden="true"></i><a href="#" id="n1">Portfólio</a><a href="#stroje" id="n2">Vybavenie</a><button id="kon" aria-expanded="false">Kontakt</button></div></nav>
+<nav aria-label="Hlavná"><a id="logo" href="#" aria-label="Marek Pouchlý"><b>MP</b><span><span style="display:block">marekpouchlý<em>.</em></span><small>Navrhujem a vyrábam diely na mieru</small></span></a><div class="gl" id="cap3"><i aria-hidden="true"></i><a href="#" id="n1">Portfólio</a><a href="#stroje" id="n2">Vybavenie</a><button id="kon" aria-expanded="false">Kontakt</button><a class="ig" href="https://www.instagram.com/marekpouchly" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg><span>Napíš mi na Instagram<small>@marekpouchly</small></span></a></div><button id="mb" aria-expanded="false" aria-controls="cap3" aria-label="Menu"><i></i><i></i></button></nav><div id="scrim"></div>
 <div id="msg" hidden><p>Potrebuješ diel na mieru?</p><a href="https://www.instagram.com/marekpouchly" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg><span>Napíš mi na Instagram<small>@marekpouchly</small></span></a></div>
 <main class="viz" id="home"><h1 class="vh">Vybrané práce</h1><div class="glow" aria-hidden="true"></div>
 <div id="rail">
@@ -183,6 +183,27 @@ h1,h2{letter-spacing:-.03em}#logo{letter-spacing:-.03em}
 /* samo sa prepína: čiarka pod názvom odpočítava 5 sekúnd */
 #names button::after{transform-origin:0 50%}
 #names.run button[aria-current=true]::after{transition:none;animation:cd 5s linear forwards}#names.stop button[aria-current=true]::after{animation-play-state:paused}@keyframes cd{from{scale:1}to{scale:0 1}}
+/* telefón: menu sa rozbalí z tlačidla vpravo hore */
+#mb,#cap3 .ig,#scrim{display:none}
+@media (max-width:899px) and (orientation:portrait){
+#mb{display:grid;place-items:center;position:relative;z-index:2;width:46px;height:46px;padding:0;border-radius:50%;background:#1b1e27;box-shadow:inset 0 1px 0 #ffffff40,inset 0 0 0 1px #ffffff1f;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .3s,scale .15s}#mb:active{scale:.94}#cap3[hidden]+#mb{display:none}
+#mb i{grid-area:1/1;width:18px;height:2.2px;border-radius:2px;background:#fff;translate:0 -3.6px;transition:translate .3s cubic-bezier(.3,.9,.2,1),rotate .3s cubic-bezier(.3,.9,.2,1)}#mb i+i{translate:0 3.6px}
+.mo #mb{background:#ffffff1f}.mo #mb i{translate:0 0;rotate:45deg}.mo #mb i+i{rotate:-45deg}
+#cap3{position:absolute;z-index:1;inset:0 0 auto auto;translate:none;width:min(310px,100%);padding:12px;display:grid;gap:2px;border-radius:28px;background:#1b1e27;box-shadow:inset 0 1px 0 #ffffff40,inset 0 0 0 1px #ffffff1f;-webkit-backdrop-filter:none;backdrop-filter:none;clip-path:inset(0 0 calc(100% - 46px) calc(100% - 46px) round 23px);visibility:hidden;transition:clip-path .42s cubic-bezier(.3,.95,.2,1),visibility 0s .42s}
+.mo #cap3{clip-path:inset(0 round 28px);visibility:visible;transition:clip-path .42s cubic-bezier(.3,.95,.2,1)}
+#cap3>i,#cap3>#kon{display:none}#cap3>a:not(.ig),#cap3>a.on:not(.ig),#cap3>a.on:not(.ig):hover{justify-content:flex-start;height:54px;padding:0 12px;font-size:25px;font-weight:600;letter-spacing:-.022em;color:#ffffffb3;opacity:0;transition:opacity .25s}#cap3>a.on:not(.ig){color:#fff}#cap3>a.on:not(.ig)::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);margin-left:10px}
+#cap3>.ig{display:flex;justify-content:flex-start;gap:12px;height:auto;margin-top:8px;padding:13px 16px;border-radius:18px;background:var(--lime);color:#0b0c11;font-size:16px;line-height:1.25;opacity:0;transition:opacity .25s}#cap3>.ig:hover{color:#0b0c11}.ig small{display:block;font-size:14px;font-weight:500;opacity:.75}
+.mo #cap3>a{opacity:1!important;transition-delay:.12s!important}
+#scrim{display:block;position:fixed;z-index:8;inset:0;background:#07080cb3;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}body:has(.mo) #scrim{opacity:1;visibility:visible;transition:opacity .3s}
+#rail{bottom:226px}.glow{bottom:150px}.tx{bottom:86px}#names{bottom:calc(20px + env(safe-area-inset-bottom))}
+.home{padding-bottom:calc(20px + env(safe-area-inset-bottom))}#stroje .p{height:max(200px,(100svh - 166px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/2)}}
+@media (max-width:380px) and (orientation:portrait){#logo small{font-size:12.5px}}
+@media (max-height:600px) and (orientation:portrait){#rail{bottom:204px}.tx{bottom:72px}#names{bottom:12px}}
+@media (min-width:600px) and (max-width:899px) and (orientation:portrait){#rail{bottom:326px}.glow{bottom:220px}.tx{bottom:116px}#names{bottom:32px}}
+/* zobrazený diel jemne levituje; susedia tiež, aby pri prepnutí nič neposkočilo */
+.w.on img,.w.on+.w img,.w:has(+.w.on) img{animation:lev 4.6s ease-in-out infinite;will-change:transform}@keyframes lev{0%,to{transform:translateY(var(--l,5px)) rotate(-.35deg)}50%{transform:translateY(calc(var(--l,5px)*-1)) rotate(.35deg)}}
+@media (min-width:900px){.w{--l:9px}}#home[hidden] .w img{animation-play-state:paused}
+@media (max-width:599px) and (orientation:portrait){#logo{transition:opacity .25s}.mo #logo{opacity:0;pointer-events:none}}
 </style>
 
 <script>{
@@ -221,10 +242,13 @@ rail.addEventListener('scroll',()=>{if(open)return;pick(ra());clearTimeout(rm);r
 $('rp').onclick=()=>rgo(-1);$('rn').onclick=()=>rgo(1);$('names').onclick=e=>{const b=e.target.closest('button');if(!b)return;let d=[...$('names').children].indexOf(b)-ri;if(d>R/2)d-=R;if(d<-R/2)d+=R;rgo(d)};
 rail.addEventListener('click',e=>{const c=e.target.closest('.w');if(!c)return;const d=ca.indexOf(c)-ra();if(d){e.preventDefault();e.stopPropagation();rt=ra();rgo(d)}});
 // autoplay: the shrinking underline is the timer, so what you see and when it turns never drift apart
-const nms=$('names');let held=false;const arm=()=>{nms.classList.remove('run');void nms.offsetWidth;nms.classList.add('run')},wait=()=>nms.classList.toggle('stop',!!open||!$('msg').hidden||document.hidden||held||!!home.querySelector('#opn:hover,:focus-visible'));
+const nms=$('names');let held=false;const arm=()=>{nms.classList.remove('run');void nms.offsetWidth;nms.classList.add('run')},wait=()=>nms.classList.toggle('stop',!!open||!$('msg').hidden||document.hidden||held||document.querySelector('nav').classList.contains('mo')||!!home.querySelector('#opn:hover,:focus-visible'));
 nms.addEventListener('animationend',e=>{if(e.animationName=='cd'&&!nms.classList.contains('stop')){rt=ra();rgo(1)}});
 for(const e of[rail,nms]){e.addEventListener('touchstart',()=>{held=true;wait()},{passive:true});for(const t of['touchend','touchcancel'])e.addEventListener(t,()=>{held=false;wait();arm()},{passive:true})}
 document.addEventListener('visibilitychange',()=>{wait();if(!document.hidden)arm()});for(const t of['pointerover','pointerout','focusin','focusout'])home.addEventListener(t,()=>requestAnimationFrame(wait));
+// phone: the menu unfolds from the round button
+const nav=document.querySelector('nav'),mo=v=>{nav.classList.toggle('mo',v);$('mb').setAttribute('aria-expanded',v);$('mb').setAttribute('aria-label',v?'Zavrieť menu':'Menu');wait()};
+$('mb').onclick=()=>mo(!nav.classList.contains('mo'));$('scrim').onclick=()=>mo(false);$('cap3').addEventListener('click',e=>{if(e.target.closest('a'))mo(false)});$('logo').addEventListener('click',()=>mo(false));addEventListener('resize',()=>nav.classList.contains('mo')&&mo(false));
 const show=k=>{if(k&&!open)top=home.scrollTop;open=k;const m=k=='stroje';home.hidden=!!k;$('stroje').hidden=!m;$('det').hidden=!k||m;const dt=k&&!m;$('cap3').hidden=!!dt;$('logo').innerHTML=dt?'←':'<b>MP</b><span><span style="display:block">marekpouchlý<em>.</em></span><small>Navrhujem a vyrábam diely na mieru</small></span>';$('logo').className=dt?'gl b':'';$('logo').setAttribute('aria-label',dt?'Späť na portfólio':'Marek Pouchlý');$('msg').hidden=true;$('logo').style.translate=dt||innerWidth>899?'':`0 ${-(m?$('stroje').scrollTop:top||0)}px`;seg();
  if(!k||m){sl.querySelectorAll('video').forEach(v=>v.pause());tint('');if(!k)rpos(cur);return}
 
@@ -240,7 +264,7 @@ const route=first=>{const mv=anim;anim=false;const h=location.hash.slice(1),k=D[
 history.scrollRestoration='manual';addEventListener('popstate',()=>route());addEventListener('hashchange',()=>route());route(1);
 // have the first photo of every project ready before it is opened
 const warm=()=>{if(navigator.connection?.saveData)return;const w=matchMedia('(min-width:900px),(orientation:landscape)').matches;for(const k in D){const i=new Image();i.decoding='async';i.src='img/'+D[k].s[0][0]+(w?'':'-v')+'.webp'}};addEventListener('load',()=>setTimeout(warm,600));
-addEventListener('keydown',e=>{if(e.key=='Escape'&&open)go2('');const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(!d)return;if(D[open])go(d);else if(!open)rgo(d)});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&nav.classList.contains('mo')){mo(false);$('mb').focus();return}if(e.key=='Escape'&&open)go2('');const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(!d)return;if(D[open])go(d);else if(!open)rgo(d)});
 addEventListener('resize',()=>{if(open!='stroje'&&!D[open])rpos(cur);if(D[open]){tj=D[open].s.length+gi;sl.scrollLeft=tj*fw()}});
 }</script>
 </body></html>
