@@ -70,6 +70,8 @@ def main():
     (T / 'index.html').write_text(s)
     pouzite = set(re.findall(r'img/[\w.-]+', s)) | {f'img/{x[k]}{v}.webp' for p in prace for x in p['fotky'] for k in ('foto', 'pred', 'po', 'plagat') if k in x for v in (('', '-v') if k == 'foto' else ('',))}
     navyse = sorted(str(f.relative_to(T)) for f in (T / 'img').iterdir() if str(f.relative_to(T)) not in pouzite)
+    k = re.sub(r'\{\{(\w+)\}\}', lambda m: (Z / {'PISMO': 'pismo.css', 'STYL': 'kalkulacka.css', 'SKRIPT': 'kalkulacka.js'}[m.group(1)]).read_text(), (Z / 'kalkulacka.html').read_text())
+    (T / 'kalkulacka/index.html').write_text(k)
     print(f'index.html: {len(s) // 1024} kB, prác: {len(prace)}' + (f'\nnepoužité obrázky: {", ".join(navyse)}' if navyse else ''))
 
 main()

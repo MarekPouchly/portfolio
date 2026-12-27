@@ -37,3 +37,7 @@ Ak sa zmení obrázok, dať mu nové meno, inak telefóny ešte chvíľu ukazuj�
 Pred zmenou si odložiť kópiu a po nej spustiť `node nastroje/porovnaj.mjs STARÝ_PRIEČINOK .` Vypíše každý rozdiel v štýloch, polohe a obraze na 14 veľkostiach obrazovky.
 
 Potrebné: Python s `opencv-python-headless numpy pillow`, Node s `playwright` a `three@0.128.0`.
+
+## Kalkulačka ceny
+
+`kalkulacka/` je samostatná stránka. Vzhľad a texty: `zdroj/kalkulacka.{html,css,js}`, skladá ju `zostav.py`. Ceny sa menia iba v `kalkulacka/cennik.js`, skúšať sa dajú na adrese `kalkulacka/#cennik`. Výpočet hmotnosti a času je v `kalkulacka/rez.js` (rozreže model na vrstvy), cena v `kalkulacka/cena.js`. STEP číta knižnica occt-import-js (LGPL 2.1), náhľad kreslí three.js (MIT).
