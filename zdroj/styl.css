@@ -286,6 +286,8 @@ nav{top:8px}
 }
 @media (hover:hover){
 .w.on:hover img{--hv:1.025}
+.w{cursor:grab}
+#rail.dg,#rail.dg .w{cursor:grabbing}
 }
 
 /* ===== obmedzený pohyb ===== */

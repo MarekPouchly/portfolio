@@ -38,6 +38,13 @@ rail.addEventListener('click',e=>{const c=e.target.closest('.w');if(!c)return;co
 let held=false;const arm=()=>{nms.classList.remove('run');void nms.offsetWidth;nms.classList.add('run')},wait=()=>nms.classList.toggle('stop',!!open||!$('msg').hidden||document.hidden||held||nav.classList.contains('mo')||!!home.querySelector('#opn:hover,:focus-visible'));
 nms.addEventListener('animationend',e=>{if(e.animationName=='cd'&&!nms.classList.contains('stop')){rt=ra();rgo(1)}});
 for(const e of[rail,nms]){e.addEventListener('touchstart',()=>{held=true;wait()},{passive:true});for(const t of['touchend','touchcancel'])e.addEventListener(t,()=>{held=false;wait();arm()},{passive:true})}
+// mouse: grab a part and drag, it settles on the nearest one (touch keeps native scrolling)
+let dg=null,drug=false,st=0;const snap=()=>{clearTimeout(st);if(!dg)rail.style.scrollSnapType=''};rail.addEventListener('scrollend',snap);rail.addEventListener('dragstart',e=>e.preventDefault());
+rail.addEventListener('pointerdown',e=>{drug=false;if(e.pointerType!='mouse'||e.button)return;dg={x:e.clientX,l:e.clientX,v:0,t:e.timeStamp}});
+rail.addEventListener('pointermove',e=>{if(!dg)return;if(!drug){if(Math.abs(e.clientX-dg.x)<6)return;drug=held=true;wait();clearTimeout(st);clearTimeout(rm);rfix();dg.c=rt;rail.setPointerCapture(e.pointerId);rail.style.scrollSnapType='none';rail.classList.add('dg');dg.l=e.clientX}
+ const d=e.clientX-dg.l,q=Math.max(1,e.timeStamp-dg.t);dg.v=.6*dg.v+.4*d/q;dg.l=e.clientX;dg.t=e.timeStamp;rail.scrollLeft-=d});
+const drop=e=>{if(!dg)return;const g=dg;dg=null;if(!drug)return;rail.classList.remove('dg');held=false;const c=(rail.scrollLeft-rx(0))/rw(),k=e.timeStamp-g.t<80?-g.v*160/rw():0,o=c-g.c+k,a=Math.abs(o);rt=Math.max(1,Math.min(3*R-2,g.c+Math.sign(o)*(a>.15?Math.max(1,Math.round(a)):0)));rail.scrollTo({left:rx(rt),behavior:sm});st=setTimeout(snap,800);wait();arm()};
+for(const t of['pointerup','pointercancel','lostpointercapture'])rail.addEventListener(t,drop);rail.addEventListener('click',e=>{if(drug){drug=false;e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener('visibilitychange',()=>{wait();if(!document.hidden)arm()});for(const t of['pointerover','pointerout','focusin','focusout'])home.addEventListener(t,()=>requestAnimationFrame(wait));
 // phone: the menu unfolds from the round button
 const mo=v=>{nav.classList.toggle('mo',v);$('mb').setAttribute('aria-expanded',v);$('mb').setAttribute('aria-label',v?'Zavrieť menu':'Menu');wait()};
