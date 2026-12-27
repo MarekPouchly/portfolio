@@ -88,5 +88,18 @@
    {"foto": "kryt-dutina", "popis": "Dutina a bočné lišty"},
    {"foto": "kryt-spodok", "popis": "Drážky na spodnej strane"}
   ]
+ },
+ {
+  "id": "stojan",
+  "nazov": "Stojan na Apple Watch",
+  "kratko": "Zaoblené rohy v štýle Mac Studio",
+  "popis": "Upravený model od Aeonfly. Zaoblil som rohy a pridal skosenie na spodku.",
+  "diel": "zel-stojan",
+  "alt": "Zelený stojan na Apple Watch",
+  "sirka": 68,
+  "fotky": [
+   {"foto": "stojan-hodinky", "popis": "S hodinkami"},
+   {"foto": "stojan", "popis": "S vloženou nabíjačkou"}
+  ]
  }
 ]
