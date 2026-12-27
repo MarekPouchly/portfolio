@@ -204,6 +204,14 @@ h1,h2{letter-spacing:-.03em}#logo{letter-spacing:-.03em}
 .w.on img,.w.on+.w img,.w:has(+.w.on) img{animation:lev 4.6s ease-in-out infinite;will-change:transform}@keyframes lev{0%,to{transform:translateY(var(--l,5px)) rotate(-.35deg)}50%{transform:translateY(calc(var(--l,5px)*-1)) rotate(.35deg)}}
 @media (min-width:900px){.w{--l:9px}}#home[hidden] .w img{animation-play-state:paused}
 @media (max-width:599px) and (orientation:portrait){#logo{transition:opacity .25s}.mo #logo{opacity:0;pointer-events:none}}
+/* spodok a vrch sa počítajú spolu s okrajmi iPhonu */
+@media (max-width:899px) and (orientation:portrait){
+:root{--nb:max(20px,calc(env(safe-area-inset-bottom) + 4px));--nt:max(20px,env(safe-area-inset-top))}
+#names{bottom:var(--nb)}.tx{bottom:calc(var(--nb) + 68px)}#rail{top:calc(var(--nt) + 60px);bottom:calc(var(--nb) + 208px)}.glow{top:var(--nt);bottom:calc(var(--nb) + 132px)}
+#det{--by:calc(100svh - 56px - max(16px,env(safe-area-inset-bottom)))}}
+@media (max-height:600px) and (orientation:portrait){:root{--nb:max(12px,calc(env(safe-area-inset-bottom) + 2px))}.tx{bottom:calc(var(--nb) + 60px)}#rail{bottom:calc(var(--nb) + 192px)}}
+@media (min-width:600px) and (max-width:899px) and (orientation:portrait){:root{--nb:max(32px,calc(env(safe-area-inset-bottom) + 12px))}.tx{bottom:calc(var(--nb) + 84px)}#rail{top:calc(var(--nt) + 90px);bottom:calc(var(--nb) + 294px)}.glow{bottom:calc(var(--nb) + 188px)}}
+@media (orientation:landscape) and (max-height:520px){#names{bottom:max(6px,env(safe-area-inset-bottom))}#rail{bottom:max(52px,calc(env(safe-area-inset-bottom) + 44px))}}
 </style>
 
 <script>{
