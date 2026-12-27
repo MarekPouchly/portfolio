@@ -4,8 +4,7 @@ self.CENNIK = {
     // kg = cena filamentu za kilogram, zmatky = rezerva na nepodarky, hustota g/cm³, prietok mm³/s, minVrstva s
     PLA:  { kg: 25, zmatky: 1.05, hustota: 1.24, prietok: 21, minVrstva: 6, popis: 'Do interiéru, na modely a držiaky. V horúcom aute zmäkne.' },
     PETG: { kg: 25, zmatky: 1.07, hustota: 1.27, prietok: 13, minVrstva: 8, popis: 'Pevnejší a húževnatejší, znesie vlhko aj viac tepla.' },
-    ASA:  { kg: 30, zmatky: 1.10, hustota: 1.05, prietok: 16, minVrstva: 4, popis: 'Do auta aj von, znáša slnko a teplo.' },
-    TPU:  { kg: 38, zmatky: 1.10, hustota: 1.21, prietok: 4,  minVrstva: 8, popis: 'Pružný ako guma, na tesnenia a dorazy.' }
+    ASA:  { kg: 30, zmatky: 1.10, hustota: 1.05, prietok: 16, minVrstva: 4, popis: 'Do auta aj von, znáša slnko a teplo.' }
   },
   hodina: 2.0,        // hodina tlače (stroj, elektrina, opotrebenie, zisk)
   rozohrev: 7,        // minúty na zohriatie a kalibráciu jednej platne
