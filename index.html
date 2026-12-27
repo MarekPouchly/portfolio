@@ -180,6 +180,9 @@ h1,h2{letter-spacing:-.03em}#logo{letter-spacing:-.03em}
 @media (hover:hover){.w.on:hover img{scale:1.025}}
 .w[data-k=mixer] img{width:80%;--k:14%}.w[data-k=lyze] img{width:68%;--k:25%}.w.on+.w img{translate:calc(var(--k,0%)*-1) 0}.w:has(+.w.on) img{translate:var(--k,0%) 0}
 @media (min-width:900px),(orientation:landscape){.w[data-k=mixer] img{width:66%;--k:20%}.w[data-k=lyze] img{width:56%;--k:32%}}
+/* samo sa prepína: čiarka pod názvom odpočítava 5 sekúnd */
+#names button::after{transform-origin:0 50%}
+#names.run button[aria-current=true]::after{transition:none;animation:cd 5s linear forwards}#names.stop button[aria-current=true]::after{animation-play-state:paused}@keyframes cd{from{scale:1}to{scale:0 1}}
 </style>
 
 <script>{
@@ -191,7 +194,7 @@ mixer:{n:'Unášač do mixéra',d:'Pôvodný unášač bol zlomený. Nový má r
 lyze:{n:'Krytka na staré lyže',d:'Diel zo starého typu lyží, tvar som prekreslil podľa originálu. Nová krytka má rovnakú dutinu, bočné lišty aj drážky zospodu.',f:[],s:[['kryt','Pôvodná vľavo, nová vpravo'],['kryt-dutina','Dutina a bočné lišty'],['kryt-spodok','Drážky na spodnej strane']]}};
 const $=i=>document.getElementById(i),home=$('home'),sl=$('sl'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,sm=calm?'auto':'smooth';let cur=0,gi=0,open=null,top=0;
 const tint=c=>{const m=document.body.classList.contains('ms');document.body.className=c;m&&document.body.classList.add('ms')};const mark=i=>{cur=i;tint(['d','r','pi','li','mi','ly'][i])};
-const seg=()=>{const o=!$('msg').hidden,a=o?$('kon'):open=='stroje'?$('n2'):$('n1');$('kon').setAttribute('aria-expanded',o);[$('n1'),$('n2'),$('kon')].forEach(e=>e.classList.toggle('on',e==a));for(const e of[$('n1'),$('n2')])e==a&&(e==$('n2')||!open)?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current');if(!a.offsetWidth)return;$('cap3').style.setProperty('--tx',a.offsetLeft+'px');$('cap3').style.setProperty('--tw',a.offsetWidth+'px')};
+const seg=()=>{queueMicrotask(()=>wait());const o=!$('msg').hidden,a=o?$('kon'):open=='stroje'?$('n2'):$('n1');$('kon').setAttribute('aria-expanded',o);[$('n1'),$('n2'),$('kon')].forEach(e=>e.classList.toggle('on',e==a));for(const e of[$('n1'),$('n2')])e==a&&(e==$('n2')||!open)?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current');if(!a.offsetWidth)return;$('cap3').style.setProperty('--tx',a.offsetLeft+'px');$('cap3').style.setProperty('--tw',a.offsetWidth+'px')};
 $('kon').onclick=()=>{$('msg').hidden=!$('msg').hidden;seg()};for(const e of[$('n1'),$('n2'),$('logo')])e.addEventListener('click',()=>{$('msg').hidden=true;seg()});
 for(const e of[$('stroje')])e.addEventListener('scroll',()=>{if(!$('cap3').hidden)$('logo').style.translate=matchMedia('(max-width:899px) and (orientation:portrait)').matches?`0 ${-e.scrollTop}px`:''},{passive:true});
 addEventListener('pointerdown',e=>{document.body.classList.add('ms');if(!$('msg').hidden&&!e.target.closest('#msg,#kon')){$('msg').hidden=true;seg()}});addEventListener('keydown',e=>{if(e.key=='Tab')document.body.classList.remove('ms')});document.fonts?.ready.then(()=>seg());addEventListener('resize',()=>seg());
@@ -212,11 +215,16 @@ const rail=$('rail'),ws=[...rail.children],R=ws.length;const cl=()=>ws.map(w=>{c
 let ri=-1,rt=0,rm=0;const rw=()=>ca[0].getBoundingClientRect().width||1,rx=j=>j*rw()+(rw()-rail.getBoundingClientRect().width)/2,ra=()=>Math.max(0,Math.min(3*R-1,Math.round((rail.scrollLeft-rx(0))/rw())));
 const pick=j=>{const i=j%R;ca.forEach((c,k)=>c.classList.toggle('on',k%R==i));if(i==ri)return;const f=ri<0;ri=cur=i;const w=ws[i].dataset;$('tn').textContent=w.n;$('tp').textContent=w.p;$('opn').href='#'+w.k;const t=$('tx');t.classList.remove('go');if(!f&&!calm){void t.offsetWidth;t.classList.add('go')}
  const nm=$('names');[...nm.children].forEach((b,k)=>b.setAttribute('aria-current',k==i));const b=nm.children[i];nm.scrollTo({left:b.offsetLeft-(nm.clientWidth-b.offsetWidth)/2,behavior:f?'auto':sm})};
-const rpos=i=>{clearTimeout(rm);rt=i+R;rail.scrollLeft=rx(rt);pick(rt)};const rpark=()=>{const j=ra();if(Math.abs(rail.scrollLeft-rx(j))>2){rm=setTimeout(rpark,90);return}const g=j%R+R;if(g!=j)rail.scrollLeft=rx(g);rt=g};
+const rpos=i=>{clearTimeout(rm);rt=i+R;rail.scrollLeft=rx(rt);pick(rt);wait();arm()};const rpark=()=>{const j=ra();if(Math.abs(rail.scrollLeft-rx(j))>2){rm=setTimeout(rpark,90);return}const g=j%R+R;if(g!=j)rail.scrollLeft=rx(g);rt=g};
 const rgo=d=>{rt=Math.max(0,Math.min(3*R-1,rt+d));rail.scrollTo({left:rx(rt),behavior:sm})};
 rail.addEventListener('scroll',()=>{if(open)return;pick(ra());clearTimeout(rm);rm=setTimeout(rpark,140)},{passive:true});rail.addEventListener('touchstart',()=>clearTimeout(rm),{passive:true});rail.addEventListener('touchend',()=>{clearTimeout(rm);rm=setTimeout(rpark,200)},{passive:true});
 $('rp').onclick=()=>rgo(-1);$('rn').onclick=()=>rgo(1);$('names').onclick=e=>{const b=e.target.closest('button');if(!b)return;let d=[...$('names').children].indexOf(b)-ri;if(d>R/2)d-=R;if(d<-R/2)d+=R;rgo(d)};
 rail.addEventListener('click',e=>{const c=e.target.closest('.w');if(!c)return;const d=ca.indexOf(c)-ra();if(d){e.preventDefault();e.stopPropagation();rt=ra();rgo(d)}});
+// autoplay: the shrinking underline is the timer, so what you see and when it turns never drift apart
+const nms=$('names');let held=false;const arm=()=>{nms.classList.remove('run');void nms.offsetWidth;nms.classList.add('run')},wait=()=>nms.classList.toggle('stop',!!open||!$('msg').hidden||document.hidden||held||!!home.querySelector('#opn:hover,:focus-visible'));
+nms.addEventListener('animationend',e=>{if(e.animationName=='cd'&&!nms.classList.contains('stop')){rt=ra();rgo(1)}});
+for(const e of[rail,nms]){e.addEventListener('touchstart',()=>{held=true;wait()},{passive:true});for(const t of['touchend','touchcancel'])e.addEventListener(t,()=>{held=false;wait();arm()},{passive:true})}
+document.addEventListener('visibilitychange',()=>{wait();if(!document.hidden)arm()});for(const t of['pointerover','pointerout','focusin','focusout'])home.addEventListener(t,()=>requestAnimationFrame(wait));
 const show=k=>{if(k&&!open)top=home.scrollTop;open=k;const m=k=='stroje';home.hidden=!!k;$('stroje').hidden=!m;$('det').hidden=!k||m;const dt=k&&!m;$('cap3').hidden=!!dt;$('logo').innerHTML=dt?'←':'<b>MP</b><span><span style="display:block">marekpouchlý<em>.</em></span><small>Navrhujem a vyrábam diely na mieru</small></span>';$('logo').className=dt?'gl b':'';$('logo').setAttribute('aria-label',dt?'Späť na portfólio':'Marek Pouchlý');$('msg').hidden=true;$('logo').style.translate=dt||innerWidth>899?'':`0 ${-(m?$('stroje').scrollTop:top||0)}px`;seg();
  if(!k||m){sl.querySelectorAll('video').forEach(v=>v.pause());tint('');if(!k)rpos(cur);return}
 
