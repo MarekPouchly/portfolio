@@ -10,7 +10,7 @@ self.CENNIK = {
   rozohrev: 7,        // minúty na zohriatie a kalibráciu jednej platne
   priprava: 4.0,      // príprava zákazky s jedným modelom
   dalsiModel: 1.0,    // príplatok k príprave za každý ďalší model
-  ineNastavenie: 1.0, // príplatok k príprave za každé ďalšie nastavenie (iný materiál, pevnosť alebo povrch)
+  ineNastavenie: 0.5, // príplatok k príprave za každé ďalšie nastavenie (iný materiál, pevnosť alebo povrch)
   kus: 0.5,           // odobratie z platne, kontrola a balenie jedného kusa
   podpery: 0.03,      // odstránenie podpier za každý cm² plochy, ktorej sa dotýkajú
   minimum: 8.0,       // najmenšia cena objednávky
