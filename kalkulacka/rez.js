@@ -79,4 +79,33 @@ function vyhodnot(r,o){const{vrstva,vypln,hustota,prietok,sirka=.44,minVrstva=6}
  return{V,objem:obj,gramy:obj/1000*hustota,gPodpor:V.pod/1000*hustota,cas:cas*C.cas,chlad:chlad*C.cas}}
 G.KAL={rohy:.178,dlz:.105,podHust:.118,vrstva:2.04,presun:.002,podPresun:8.94,podKontakt:6.43,prva:26.7,cas:1};G.PLOCHA=[250,250,256];
 Object.assign(G,{stl,info,otoc,natocenie,rez,vyhodnot});
+// ---------- viac dielov v jednom súbore ----------
+// Súvislé telesá sa rozdelia, len ak je medzi nimi pri pohľade z niektorej strany medzera. Čo je zaklesnuté (pánty, reťaze, kĺby), vnorené alebo sa dotýka, ostane spolu.
+function casti(t){const n=t.length/9,otec=new Int32Array(n);for(let i=0;i<n;i++)otec[i]=i;const kor=(o,i)=>{while(o[i]!=i)i=o[i]=o[o[i]];return i};
+ {let v=16;while(v<n*6)v*=2;const H=new Int32Array(v).fill(-1),q=i=>Math.round(t[i]*500);for(let i=0;i<n*3;i++){const o=i*3,a=q(o),b=q(o+1),c=q(o+2);let h=(Math.imul(a,73856093)^Math.imul(b,19349663)^Math.imul(c,83492791));h=(h^h>>>15)&v-1;for(;;){const j=H[h];if(j<0){H[h]=i;break}const p=j*3;if(q(p)==a&&q(p+1)==b&&q(p+2)==c){const x=kor(otec,i/3|0),y=kor(otec,j/3|0);if(x!=y)otec[x]=y;break}h=h+1&v-1}}}
+ const cis=new Map(),kde=new Int32Array(n),K=[];for(let i=0;i<n;i++){const r=kor(otec,i);let c=cis.get(r);if(c==null){c=K.length;cis.set(r,c);K.push({lo:[1e9,1e9,1e9],hi:[-1e9,-1e9,-1e9],n:0})}kde[i]=c;const k=K[c];k.n++;for(let j=0;j<9;j++){const x=t[i*9+j],a=j%3;if(x<k.lo[a])k.lo[a]=x;if(x>k.hi[a])k.hi[a]=x}}
+ const m=K.length;if(m<2||m>4000)return[{t,ks:1}];
+ const od=new Int32Array(m+1);for(let c=0;c<m;c++)od[c+1]=od[c]+K[c].n;const por=new Int32Array(n),w=od.slice();for(let i=0;i<n;i++)por[w[kde[i]]++]=i;
+ let naj=0;for(const k of K)for(let a=0;a<3;a++)naj=Math.max(naj,k.hi[a]-k.lo[a]);const b=Math.max(.5,naj/900),M=.6;
+ // obrys telesa pri pohľade pozdĺž osi
+ const maska=(c,os)=>{const k=K[c];k.m??=[];if(k.m[os])return k.m[os];const u=(os+1)%3,v=(os+2)%3,x0=Math.floor(k.lo[u]/b),y0=Math.floor(k.lo[v]/b),W=Math.floor(k.hi[u]/b)-x0+1,V=Math.floor(k.hi[v]/b)-y0+1,D=new Uint8Array(W*V);
+  for(let i=od[c];i<od[c+1];i++){const o=por[i]*9,P=[0,3,6].map(j=>[t[o+j+u]/b-x0,t[o+j+v]/b-y0]);for(let e=0;e<3;e++){const p=P[e],q=P[(e+1)%3],s=Math.ceil(Math.max(Math.abs(q[0]-p[0]),Math.abs(q[1]-p[1]))*2)+1;for(let j=0;j<=s;j++)D[Math.min(W-1,Math.floor(p[0]+(q[0]-p[0])*j/s))+W*Math.min(V-1,Math.floor(p[1]+(q[1]-p[1])*j/s))]=1}
+   const ya=Math.min(P[0][1],P[1][1],P[2][1]),yb=Math.max(P[0][1],P[1][1],P[2][1]);for(let y=Math.max(0,Math.ceil(ya-.5));y<V&&y+.5<=yb;y++){let l=1e9,r=-1e9;for(let e=0;e<3;e++){const p=P[e],q=P[(e+1)%3],Y=y+.5;if((p[1]<=Y)!=(q[1]<=Y)){const x=p[0]+(q[0]-p[0])*(Y-p[1])/(q[1]-p[1]);if(x<l)l=x;if(x>r)r=x}}for(let x=Math.max(0,Math.floor(l));x<=r&&x<W;x++)D[x+W*y]=1}}
+  return k.m[os]={x0,y0,W,V,D}};
+ const medzera=(p,q)=>{for(let os=2;os>=0;os--){let A=maska(p,os),B=maska(q,os);if(A.W*A.V<B.W*B.V)[A,B]=[B,A];let dot=false;for(let y=0;y<B.V&&!dot;y++)for(let x=0;x<B.W;x++)if(B.D[x+y*B.W]){const X=x+B.x0-A.x0,Y=y+B.y0-A.y0;for(let j=-1;j<2&&!dot;j++)for(let i=-1;i<2;i++){const r=X+i,s=Y+j;if(r>=0&&s>=0&&r<A.W&&s<A.V&&A.D[r+s*A.W]){dot=true;break}}if(dot)break}if(!dot)return true}return false};
+ const sk=new Int32Array(m);for(let i=0;i<m;i++)sk[i]=i;const rad=[...K.keys()].sort((a,c)=>K[a].lo[0]-K[c].lo[0]);
+ for(let i=0;i<m;i++)for(let j=i+1;j<m;j++){const p=rad[i],q=rad[j],A=K[p],B=K[q];if(B.lo[0]>A.hi[0]+M)break;if(B.lo[1]>A.hi[1]+M||A.lo[1]>B.hi[1]+M||B.lo[2]>A.hi[2]+M||A.lo[2]>B.hi[2]+M)continue;const x=kor(sk,p),y=kor(sk,q);if(x!=y&&!medzera(p,q))sk[x]=y}
+ const G=new Map();for(let c=0;c<m;c++){const r=kor(sk,c);G.has(r)?G.get(r).push(c):G.set(r,[c])}
+ let S=[...G.values()].map(l=>{const s={l,n:0,lo:[1e9,1e9,1e9],hi:[-1e9,-1e9,-1e9]};for(const c of l){s.n+=K[c].n;for(let a=0;a<3;a++){s.lo[a]=Math.min(s.lo[a],K[c].lo[a]);s.hi[a]=Math.max(s.hi[a],K[c].hi[a])}}s.d=Math.hypot(...s.hi.map((x,a)=>x-s.lo[a]));return s}).sort((a,c)=>c.d-a.d);
+ // omrvinky pod 2 mm nie sú diel, patria k najväčšiemu
+ const drob=S.filter((s,i)=>i&&s.d<Math.min(2,S[0].d*.1)||s.n<4);S=S.filter(s=>!drob.includes(s));if(S.length<2)return[{t,ks:1}];for(const s of drob){S[0].l.push(...s.l);S[0].n+=s.n}
+ for(const s of S){s.t=new Float32Array(s.n*9);let o=0;for(const c of s.l)for(let i=od[c];i<od[c+1];i++){s.t.set(t.subarray(por[i]*9,por[i]*9+9),o);o+=9}Object.assign(s,odtlacok(s.t))}
+ // rovnaké kusy, aj pootočené, sú jeden diel s viacerými kusmi; zrkadlové nie
+ const bl=(a,c,e)=>Math.abs(a-c)<=e*Math.max(Math.abs(a),Math.abs(c)),V=[];for(const s of S){const r=V.find(r=>r.n==s.n&&bl(r.V,s.V,2e-3)&&bl(r.A,s.A,1e-3)&&bl(r.R,s.R,1e-3)&&Math.abs(r.ch-s.ch)<=.05*Math.max(Math.abs(r.ch),Math.abs(s.ch))+1e-6);r?r.ks++:V.push({...s,ks:1})}
+ return V.map(s=>({t:s.t,ks:s.ks}))}
+// miery tvaru, ktoré sa otočením nezmenia; ch má pri zrkadlovom diele opačné znamienko
+function odtlacok(t){const n=t.length/9,P=new Float64Array(n*4);let A=0,V=0,c=[0,0,0];const o0=[t[0],t[1],t[2]];for(let i=0;i<n;i++){const o=i*9,g=j=>t[o+j]-o0[j%3],ux=g(3)-g(0),uy=g(4)-g(1),uz=g(5)-g(2),wx=g(6)-g(0),wy=g(7)-g(1),wz=g(8)-g(2),x=uy*wz-uz*wy,y=uz*wx-ux*wz,z=ux*wy-uy*wx,a=Math.hypot(x,y,z)/2;V+=(g(0)*x+g(1)*y+g(2)*z)/6;A+=a;P[i*4]=a;for(let k=0;k<3;k++){const s=(g(k)+g(k+3)+g(k+6))/3;P[i*4+1+k]=s;c[k]+=a*s}}
+ c=c.map(x=>x/A);let R=0;for(let i=0;i<n;i++){let r=0;for(let k=0;k<3;k++)r+=(P[i*4+1+k]-=c[k])**2;R+=P[i*4]*r}R=Math.sqrt(R/A)||1;const u=[0,0,0],M=[0,0,0,0,0,0,0,0,0];for(let i=0;i<n;i++){const a=P[i*4]/A,q=[1,2,3].map(k=>P[i*4+k]/R),r=q[0]**2+q[1]**2+q[2]**2;for(let k=0;k<3;k++){u[k]+=a*r*q[k];for(let l=0;l<3;l++)M[k*3+l]+=a*q[k]*q[l]}}
+ const kr=v=>[0,3,6].map(k=>M[k]*v[0]+M[k+1]*v[1]+M[k+2]*v[2]),b=kr(u),d=kr(b);return{A,V:Math.abs(V),R,ch:u[0]*(b[1]*d[2]-b[2]*d[1])+u[1]*(b[2]*d[0]-b[0]*d[2])+u[2]*(b[0]*d[1]-b[1]*d[0])}}
+G.casti=casti;
 })(typeof module!='undefined'?module.exports:(self.REZ={}));
