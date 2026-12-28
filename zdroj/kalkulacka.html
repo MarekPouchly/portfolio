@@ -8,20 +8,21 @@
 </style></head><body>
 {{MENU}}<main>
 <section id="vl"><div class="glow" aria-hidden="true"></div><canvas id="plocha" hidden aria-label="Náhľad modelu, ťahaním ho otočíš"></canvas>
-<label id="drop" for="subor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4.2 7.4 12 11.8l7.8-4.4M12 11.8v9.2"/></svg><strong id="dt">Vlož svoj model</strong><span id="dp">STL alebo STEP. Pretiahni ho sem alebo ťukni.</span><i class="tl">Vybrať súbor</i></label>
-<input type="file" id="subor" accept=".stl,.step,.stp,model/stl,model/step,application/octet-stream">
-<div id="mod" hidden><div><strong id="nz"></strong><span id="rz"></span></div><label class="tl2" for="subor">Iný model</label></div>
+<label id="drop" for="subor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4.2 7.4 12 11.8l7.8-4.4M12 11.8v9.2"/></svg><strong id="dt">Vlož svoj model</strong><span id="dp">STL alebo STEP, aj viac naraz.</span><i class="tl">Vybrať súbory</i></label>
+<input type="file" id="subor" multiple accept=".stl,.step,.stp,model/stl,model/step,application/octet-stream">
+<div id="mod" hidden><div><strong id="nz"></strong><span id="rz"></span></div><label class="tl2" for="subor">Pridať model</label></div>
 <p id="poz" role="alert" hidden></p></section>
 <section id="pr"><h1>Koľko bude stáť tlač</h1>
+<div id="zoz" hidden><ul id="zl"></ul></div>
 <fieldset><legend>Materiál</legend><div class="seg" id="mat"></div><p class="pp" id="matp"></p></fieldset>
 <fieldset><legend>Pevnosť</legend><div class="seg" id="pev"></div><p class="pp" id="pevp"></p></fieldset>
-<fieldset><legend>Povrch</legend><div class="seg" id="vrs"></div><p class="pp" id="vrsp"></p></fieldset>
+<fieldset><legend>Povrch</legend><div class="seg" id="vrs"></div><p class="pp" id="vrsp"></p><button type="button" id="vsetkym" hidden>Nastaviť rovnako všetkým dielom</button></fieldset>
 <fieldset class="rad"><legend>Počet kusov</legend><div class="st"><button type="button" id="men" aria-label="Menej">−</button><input id="ks" inputmode="numeric" value="1" aria-label="Počet kusov"><button type="button" id="viac" aria-label="Viac">+</button></div></fieldset>
 <fieldset><legend><label for="popis">Popis dielu a použitie</label></legend><textarea id="popis" rows="3" maxlength="4000" placeholder="Na čo diel slúži, čo musí vydržať, kde bude a akú má mať farbu."></textarea></fieldset>
 <div id="vys" class="cak"><div class="cena"><span id="cn" aria-live="polite">Vlož model a uvidíš cenu</span><small id="ck"></small></div>
 <dl id="ud" hidden><div><dt>Hmotnosť</dt><dd id="ug"></dd></div><div><dt>Čas tlače</dt><dd id="uc"></dd></div><div><dt>Podpery</dt><dd id="up"></dd></div></dl>
 <div id="serie" hidden></div>
-<button type="button" id="dopyt" hidden>Poslať dopyt</button><form id="fo" novalidate hidden><label>Meno<input name="meno" autocomplete="name" maxlength="100"></label><label>E-mail<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label><label>Telefón, nepovinný<input name="telefon" type="tel" autocomplete="tel" maxlength="40"></label><input name="web" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true"><button id="posli">Odoslať dopyt</button><p class="pp">Pošle sa mi model, zvolené parametre a kontakt. Použijem ich len na vybavenie dopytu.</p></form><p id="dpi" class="pp" role="status" hidden></p><a id="ig" href="https://www.instagram.com/marekpouchly" target="_blank" rel="noopener" hidden>Otvoriť Instagram</a></div>
+<button type="button" id="dopyt" hidden>Poslať dopyt</button><form id="fo" novalidate hidden><label>Meno<input name="meno" autocomplete="name" maxlength="100"></label><label>E-mail<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label><label>Telefón, nepovinný<input name="telefon" type="tel" autocomplete="tel" maxlength="40"></label><input name="web" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true"><button id="posli">Odoslať dopyt</button><p class="pp">Pošlú sa mi modely, zvolené parametre a kontakt. Použijem ich len na vybavenie dopytu.</p></form><p id="dpi" class="pp" role="status" hidden></p><a id="ig" href="https://www.instagram.com/marekpouchly" target="_blank" rel="noopener" hidden>Otvoriť Instagram</a></div>
 <p class="pz">Cena je orientačná a bez dopravy. Konečnú ti potvrdím, keď model uvidím. Model sa počíta v tvojom zariadení a odošle sa mi až s dopytom.</p>
 <div id="maj" hidden></div>
 </section></main>

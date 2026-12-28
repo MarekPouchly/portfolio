@@ -37,3 +37,6 @@ main{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:899px) and (orientation:landscape){:root{--g:24px}#vl{height:max(48svh,260px)}}
 #drop>*{flex:none}
+#zoz{margin:0 0 24px}#zl{list-style:none;margin:0;padding:0;display:grid;gap:6px}#zl li{display:grid;grid-template-columns:minmax(0,1fr) 44px;border-radius:18px;background:#14161d;box-shadow:inset 0 0 0 1px #ffffff14}#zl li.on{background:#1b1e27;box-shadow:inset 0 0 0 1.5px var(--lime)}#zl .vb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;align-items:baseline;text-align:left;padding:11px 0 11px 16px;border-radius:18px}#zl .vb b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#zl .vb em{font-style:normal;font-weight:650;font-variant-numeric:tabular-nums}#zl .vb span{grid-column:1/-1;font-size:14px;color:#ffffffa6}#zl .zm{display:grid;place-items:center;color:#ffffffa6;border-radius:18px}#zl .zm:hover{color:#fff}#zl .zm svg{width:16px;height:16px}
+#zl .pr{display:flex;justify-content:space-between;padding:6px 44px 0 16px;background:none;box-shadow:none;font-size:14px;color:#ffffffa6}
+#vsetkym{margin-top:10px;height:44px;padding:0 18px;border-radius:99px;font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1.5px #ffffff3d}
