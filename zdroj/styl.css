@@ -286,6 +286,10 @@ nav{top:8px}
 #names button{height:40px;font-size:14px}
 #names button::after{bottom:3px}
 }
+@media (min-width:900px) and (min-height:521px){
+/* na počítači diel nezaplní celú plochu, ostane okolo neho vzduch */
+.w img{width:min(var(--S,92%)*.9,80%);height:min(80%,800px)}
+}
 @media (min-width:900px){
 .w{--l:9px}
 }
