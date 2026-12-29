@@ -296,9 +296,21 @@ nav{top:8px}
 #names button{height:40px;font-size:14px}
 #names button::after{bottom:3px}
 }
+/* počítač: rad prác, stredná je veľká a zelená, susedia strední a siví, ďalší malí */
 @media (min-width:900px) and (min-height:521px){
-/* na počítači diel nezaplní celú plochu, ostane okolo neho vzduch */
-.w img{width:min(var(--S,92%)*.9,80%);height:min(80%,800px)}
+#rail{inset:84px 0 clamp(288px,33vh,350px);-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.w{flex-basis:15.5%}
+.w img,.w.l img{scale:calc(var(--v,.3)*var(--hv));width:calc(min(var(--S,92%),92%)*2.3);height:100%;max-width:none;opacity:1;filter:grayscale(calc(1 - var(--e,0))) brightness(calc(var(--ja,.4) + var(--hj,0))) drop-shadow(0 22px 18px #000000a6)}
+.w:not(.on) img{animation:none!important;cursor:pointer}
+.w:not(.on):hover img{--hj:.18;--hv:1.06}
+.glow{left:12%;right:12%;top:-10%;bottom:16%}
+.tx{left:0;right:0;width:auto;top:auto;bottom:clamp(104px,13vh,150px);translate:none;text-align:center;pointer-events:none}
+.tx h2{font-size:clamp(34px,3.5vw,58px)}
+.tx p{margin-top:10px}
+.rw{margin-top:22px;justify-content:center;gap:14px}
+.rw>*{pointer-events:auto}
+#opn{margin:0}
+#rp{order:-1}
 }
 @media (min-width:900px){
 .w{--l:9px}
@@ -380,8 +392,10 @@ let ri=-1,rt=0,rm=0;const rw=()=>ca[0].getBoundingClientRect().width||1,rx=j=>j*
 const pick=j=>{const i=j%R;ca.forEach((c,k)=>c.classList.toggle('on',k%R==i));if(i==ri)return;const f=ri<0;ri=cur=i;const w=ws[i].dataset;$('tn').textContent=w.n;$('tp').textContent=w.p;$('opn').href='#'+w.k;const t=$('tx');t.classList.remove('go');if(!f&&!calm){void t.offsetWidth;t.classList.add('go')}
  [...nms.children].forEach((b,k)=>b.setAttribute('aria-current',k==i));const b=nms.children[i];nms.scrollTo({left:b.offsetLeft-(nms.clientWidth-b.offsetWidth)/2,behavior:f?'auto':sm})};
 // size follows the finger: 1 in the middle, smaller towards the sides, neighbours always peek out by the same bit
+const viac=matchMedia('(min-width:900px) and (min-height:521px)');// počítač: poloha, veľkosť a jas dielu podľa vzdialenosti od stredu (0, 1, 2, 3 miesta)
+const PO=[0,.27,.424,.58],VE=[1,.5,.29,.29],JA=[1,.52,.38,.38],med=(T,a)=>{const i=Math.min(2,Math.floor(a));return T[i]+(T[i+1]-T[i])*Math.min(1,a-i)};
 let mw=0,mh=0,mz=[];const paint=()=>{const W=rail.clientWidth,H=rail.clientHeight;if(!W)return;if(W!=mw||H!=mh||!mz.length){mw=W;mh=H;mz=ca.map(c=>{const g=c.firstElementChild,r=g.naturalWidth/g.naturalHeight||1.4;return Math.min(g.offsetWidth,g.offsetHeight*r)/2})}
- const w=rw(),c=(rail.scrollLeft-rx(0))/w,P=Math.min(W*.075,60);ca.forEach((el,j)=>{const d=j-c,a=Math.min(1,Math.abs(d)),g=el.firstElementChild;if(Math.abs(d)>2.2&&el._e===0)return;const e=el._e=(1-a)*(1-a)*(1+2*a);g.style.setProperty('--e',e.toFixed(4));g.style.setProperty('--t',(Math.sign(d)*a*(W/2+.55*mz[j]-P-w)).toFixed(1)+'px');el.classList.toggle('l',d<-.001)})};
+ const w=rw(),c=(rail.scrollLeft-rx(0))/w,P=Math.min(W*.075,60);ca.forEach((el,j)=>{const d=j-c,a=Math.min(1,Math.abs(d)),g=el.firstElementChild;if(!viac.matches&&Math.abs(d)>2.2&&el._e===0)return;const e=el._e=(1-a)*(1-a)*(1+2*a);g.style.setProperty('--e',e.toFixed(4));if(viac.matches){const q=Math.abs(d),h=q<1?1-e:q;g.style.setProperty('--v',med(VE,h).toFixed(4));g.style.setProperty('--ja',med(JA,h).toFixed(3))}g.style.setProperty('--t',(viac.matches?Math.sign(d)*(med(PO,Math.abs(d))*W-Math.abs(d)*w):Math.sign(d)*a*(W/2+.55*mz[j]-P-w)).toFixed(1)+'px');el.classList.toggle('l',d<-.001)})};
 ca.forEach(c=>c.firstElementChild.addEventListener('load',()=>{mz=[];paint()}));
 const rpos=i=>{clearTimeout(rm);rt=i+R;rail.scrollLeft=rx(rt);pick(rt);paint();wait();arm()};const rfix=()=>{const j=ra(),q=Math.floor(j/R)-1;if(q)rail.scrollLeft-=q*R*rw();rt=ra()};const rpark=()=>{if(busy){rm=setTimeout(rpark,200);return}const j=ra();if(Math.abs(rail.scrollLeft-Math.max(0,Math.min(rail.scrollWidth-rail.clientWidth,rx(j))))>2){rm=setTimeout(rpark,90);return}const g=j%R+R;if(g!=j)rail.scrollLeft=rx(g);rt=g};
 const rgo=d=>{const q=Math.floor((rt+d)/R)-1;if(q&&(rt+d<2||rt+d>3*R-3)){rail.scrollLeft-=q*R*rw();rt-=q*R}rt+=d;rail.scrollTo({left:rx(rt),behavior:sm})};
