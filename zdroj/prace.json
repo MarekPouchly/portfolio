@@ -100,5 +100,18 @@
    {"foto": "stojan-hodinky", "popis": "S hodinkami"},
    {"foto": "stojan", "popis": "S vloženou nabíjačkou"}
   ]
+ },
+ {
+  "id": "mriezka",
+  "nazov": "Vetracia mriežka",
+  "kratko": "Do krivého otvoru, a predsa rovno",
+  "popis": "Otvor v betóne je nakrivo, mriežka sa preto dá pri montáži natočiť do roviny. Do steny sa zasunie na šiestich pružinkách, bez skrutiek a lepidla.",
+  "diel": "zel-mriezka",
+  "alt": "Zelená vetracia mriežka so šikmými lamelami",
+  "fotky": [
+   {"foto": "mriezka-predok", "popis": "3D model spredu"},
+   {"foto": "mriezka-zadok", "popis": "Pružinky na zadnej strane"},
+   {"foto": "mriezka-pruzinka", "popis": "Pružinka, ktorá sa zaprie do steny"}
+  ]
  }
 ]

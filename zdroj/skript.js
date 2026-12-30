@@ -34,7 +34,9 @@ let mw=0,mh=0,mz=[];const paint=()=>{const W=rail.clientWidth,H=rail.clientHeigh
  const w=rw(),c=(rail.scrollLeft-rx(0))/w,P=Math.min(W*.075,60);ca.forEach((el,j)=>{const d=j-c,a=Math.min(1,Math.abs(d)),g=el.firstElementChild;if(!viac.matches&&Math.abs(d)>2.2&&el._e===0)return;const e=el._e=(1-a)*(1-a)*(1+2*a);g.style.setProperty('--e',e.toFixed(4));if(viac.matches){const q=Math.abs(d),h=q<1?1-e:q;g.style.setProperty('--v',med(VE,h).toFixed(4));g.style.setProperty('--ja',med(JA,h).toFixed(3))}g.style.setProperty('--t',(viac.matches?Math.sign(d)*(med(PO,Math.abs(d))*W-Math.abs(d)*w):Math.sign(d)*a*(W/2+.55*mz[j]-P-w)).toFixed(1)+'px');el.classList.toggle('l',d<-.001)})};
 ca.forEach(c=>c.firstElementChild.addEventListener('load',()=>{mz=[];paint()}));
 const rpos=i=>{clearTimeout(rm);rt=i+R;rail.scrollLeft=rx(rt);pick(rt);paint();wait();arm()};const rfix=()=>{const j=ra(),q=Math.floor(j/R)-1;if(q)rail.scrollLeft-=q*R*rw();rt=ra()};const rpark=()=>{if(busy){rm=setTimeout(rpark,200);return}const j=ra();if(Math.abs(rail.scrollLeft-Math.max(0,Math.min(rail.scrollWidth-rail.clientWidth,rx(j))))>2){rm=setTimeout(rpark,90);return}const g=j%R+R;if(g!=j)rail.scrollLeft=rx(g);rt=g};
-const rgo=d=>{const q=Math.floor((rt+d)/R)-1;if(q&&(rt+d<2||rt+d>3*R-3)){rail.scrollLeft-=q*R*rw();rt-=q*R}rt+=d;rail.scrollTo({left:rx(rt),behavior:sm})};
+// first part that can still be centred: on a wide screen the outermost ones cannot, the strip has to jump back sooner
+const rl=()=>Math.max(1,Math.ceil(-rx(0)/rw()-.01));
+const rgo=d=>{const q=Math.floor((rt+d)/R)-1,m=Math.max(2,rl());if(q&&(rt+d<m||rt+d>3*R-1-m)){rail.scrollLeft-=q*R*rw();rt-=q*R}rt+=d;rail.scrollTo({left:rx(rt),behavior:sm})};
 rail.addEventListener('scroll',()=>{paint();if(open)return;pick(ra());clearTimeout(rm);rm=setTimeout(rpark,140)},{passive:true});rail.addEventListener('touchstart',()=>{clearTimeout(rm);rfix()},{passive:true});rail.addEventListener('touchend',()=>{clearTimeout(rm);rm=setTimeout(rpark,200)},{passive:true});
 $('rp').onclick=()=>rgo(-1);$('rn').onclick=()=>rgo(1);nms.onclick=e=>{const b=e.target.closest('button');if(!b)return;let d=[...nms.children].indexOf(b)-ri;if(d>R/2)d-=R;if(d<-R/2)d+=R;rgo(d)};
 rail.addEventListener('click',e=>{const c=e.target.closest('.w');if(!c)return;const d=ca.indexOf(c)-ra();if(d){e.preventDefault();e.stopPropagation();rt=ra();rgo(d)}});
@@ -49,7 +51,7 @@ const drag=(el,o)=>{let g=null,on=false,st=0;const snap=()=>{clearTimeout(st);if
   const d=e.clientX-g.x,q=Math.max(1,e.timeStamp-g.t);g.v=.6*g.v+.4*d/q;g.x=e.clientX;g.t=e.timeStamp;el.scrollLeft-=d});
  const drop=e=>{if(!g)return;const q=g;g=null;if(!on)return;busy=false;el.classList.remove('dg');const r=o.pos()-q.c+(e.timeStamp-q.t<80?-q.v*160/o.width():0),a=Math.abs(r);o.end(q.c+Math.sign(r)*(a>.15?Math.max(1,Math.round(a)):0));st=setTimeout(snap,800)};
  for(const t of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(t,drop);el.addEventListener('click',e=>{if(on){on=false;e.preventDefault();e.stopPropagation()}},true)};
-drag(rail,{width:rw,pos:()=>(rail.scrollLeft-rx(0))/rw(),start:()=>{held=true;wait();clearTimeout(rm);rfix();return rt},end:j=>{held=false;rt=Math.max(1,Math.min(3*R-2,j));rail.scrollTo({left:rx(rt),behavior:sm});wait();arm()}});
+drag(rail,{width:rw,pos:()=>(rail.scrollLeft-rx(0))/rw(),start:()=>{held=true;wait();clearTimeout(rm);rfix();return rt},end:j=>{held=false;rt=Math.max(rl(),Math.min(3*R-1-rl(),j));rail.scrollTo({left:rx(rt),behavior:sm});wait();arm()}});
 drag(sl,{width:fw,pos:()=>sl.scrollLeft/fw(),start:()=>{recopy();return at()},end:j=>{tj=j;go(0)}});
 document.addEventListener('visibilitychange',()=>{wait();if(!document.hidden)arm()});for(const t of['pointerover','pointerout','focusin','focusout'])home.addEventListener(t,()=>requestAnimationFrame(wait));
 // phone: the menu unfolds from the round button
