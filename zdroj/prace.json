@@ -109,9 +109,10 @@
   "diel": "zel-mriezka",
   "alt": "Zelená vetracia mriežka so šikmými lamelami",
   "fotky": [
-   {"foto": "mriezka-predok", "popis": "3D model spredu"},
-   {"foto": "mriezka-zadok", "popis": "Pružinky na zadnej strane"},
-   {"foto": "mriezka-pruzinka", "popis": "Pružinka, ktorá sa zaprie do steny"}
+   {"foto": "mriezka-stena", "popis": "Mriežka v stene"},
+   {"foto": "mriezka-predok", "popis": "Hotová mriežka spredu"},
+   {"foto": "mriezka-pruzinky", "popis": "Šesť pružiniek na zadnej strane"},
+   {"foto": "mriezka-zadok", "popis": "Pružinky zacvaknuté v ramienkach"}
   ]
  },
  {
