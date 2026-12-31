@@ -113,5 +113,19 @@
    {"foto": "mriezka-zadok", "popis": "Pružinky na zadnej strane"},
    {"foto": "mriezka-pruzinka", "popis": "Pružinka, ktorá sa zaprie do steny"}
   ]
+ },
+ {
+  "id": "lievik",
+  "nazov": "Lievik na vysávač",
+  "kratko": "Na farbu zoškrabanú zo steny",
+  "popis": "Priloží sa k stene pod škrabku a vysávač odsáva padajúcu farbu. Na rúrku sa zacvakne do rovnakého okienka ako pôvodná hadica.",
+  "diel": "zel-lievik",
+  "alt": "Zelený lievik na vysávač so širokým otvorom",
+  "fotky": [
+   {"foto": "lievik-zhora", "popis": "Rovná hrana sa opiera o stenu"},
+   {"foto": "lievik-zapadka", "popis": "Pružná západka na nátrubku"},
+   {"foto": "lievik-zubok", "popis": "Zúbok západky v reze"},
+   {"foto": "lievik-kruzok", "popis": "Skúšobný krúžok na rúrke"}
+  ]
  }
 ]
