@@ -128,5 +128,21 @@
    {"foto": "lievik-zubok", "popis": "Zúbok západky v reze"},
    {"foto": "lievik-kruzok", "popis": "Skúšobný krúžok na rúrke"}
   ]
+ },
+ {
+  "id": "drziak",
+  "nazov": "Držiak na čistič",
+  "kratko": "Čistič okien na tyči, upnutý jednou pákou",
+  "popis": "Čeľusť sa zaklopí cez rukoväť čističa a páka ju zamkne bez náradia. Kĺb sa dá nastaviť po 15 stupňoch. Obrázky sú z 3D návrhu.",
+  "diel": "zel-drziak",
+  "alt": "Zelený držiak na čistič okien s kĺbom a maticou na tyč",
+  "sirka": 91,
+  "fotky": [
+   {"foto": "drziak-cistic", "popis": "Držiak na čističi a tyči"},
+   {"foto": "drziak-otvoreny", "popis": "Otvorená čeľusť"},
+   {"foto": "drziak-zamok", "popis": "Zamknutá páka s poistkou"},
+   {"foto": "drziak-klb", "popis": "Naklopený kĺb"},
+   {"foto": "drziak-diely", "popis": "Všetky diely na tlač"}
+  ]
  }
 ]
